@@ -1,4 +1,4 @@
-const KEY = "nexusGG.v14";
+const KEY = "nexusGG.v13";
 const defaultState = {
   games: [
     {id:1,name:"Grand Theft Auto V",platform:"PlayStation",favorite:false},
@@ -40,11 +40,11 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 function loadState(){
   try {
-    const saved=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("nexusGG.v13")||localStorage.getItem("nexusGG.v12")||localStorage.getItem("nexusGG.v11")||localStorage.getItem("nexusGG.v10")||localStorage.getItem("nexusGG.v9")||localStorage.getItem("nexusGG.v8")||localStorage.getItem("nexusGG.v7")||localStorage.getItem("nexusGG.v6")||localStorage.getItem("nexusGG.v5")||localStorage.getItem("nexusGG.v4")||localStorage.getItem("nexusGG.v3")||localStorage.getItem("nexusGG.v2")||localStorage.getItem("nexusGG.v1")||"{}");
+    const saved=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("nexusGG.v12")||localStorage.getItem("nexusGG.v11")||localStorage.getItem("nexusGG.v10")||localStorage.getItem("nexusGG.v9")||localStorage.getItem("nexusGG.v8")||localStorage.getItem("nexusGG.v7")||localStorage.getItem("nexusGG.v6")||localStorage.getItem("nexusGG.v5")||localStorage.getItem("nexusGG.v4")||localStorage.getItem("nexusGG.v3")||localStorage.getItem("nexusGG.v2")||localStorage.getItem("nexusGG.v1")||"{}");
     return {...structuredClone(defaultState),...saved,notifications:Array.isArray(saved.notifications)?saved.notifications:[],profileBio:saved.profileBio||"",eliteIdentity:{...defaultState.eliteIdentity,...(saved.eliteIdentity||{})},gameStats:Array.isArray(saved.gameStats)?saved.gameStats:[],tournaments:Array.isArray(saved.tournaments)?saved.tournaments:[],theme:saved.theme||"red",pulse:Array.isArray(saved.pulse)?saved.pulse:[],dms:Array.isArray(saved.dms)?saved.dms:[],teams:Array.isArray(saved.teams)?saved.teams:[],events:Array.isArray(saved.events)?saved.events:[],highlights:Array.isArray(saved.highlights)?saved.highlights:[],blocked:Array.isArray(saved.blocked)?saved.blocked:[],cosmetics:Array.isArray(saved.cosmetics)?saved.cosmetics:[],creatorCards:Array.isArray(saved.creatorCards)?saved.creatorCards:[],moderationReports:Array.isArray(saved.moderationReports)?saved.moderationReports:[],dashboardWidgets:{featuredGames:true,achievementGrid:true,activityFeed:true,...(saved.dashboardWidgets||{})},privacy:{...defaultState.privacy,...(saved.privacy||{})},bannerStyle:saved.bannerStyle||"crimson",profileTitle:saved.profileTitle||"",reputation:Number(saved.reputation)||0,infinityMissions:Array.isArray(saved.infinityMissions)?saved.infinityMissions:[],infinityTopics:Array.isArray(saved.infinityTopics)?saved.infinityTopics:[]};
   } catch { return structuredClone(defaultState); }
 }
-function save(){localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem("nexusGG.v14.localUpdatedAt",String(Date.now()));render();renderDominion();renderInfinity();document.dispatchEvent(new Event("nexus-local-save"))}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem("nexusGG.v13.localUpdatedAt",String(Date.now()));render();renderDominion();renderInfinity();document.dispatchEvent(new Event("nexus-local-save"))}
 function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2100)}
 function addNotification(title,detail){state.notifications.unshift({title,detail,at:Date.now()});state.notifications=state.notifications.slice(0,30)}
@@ -155,7 +155,7 @@ $("#gameFilters").addEventListener("click",e=>{const b=e.target.closest("[data-f
 $("#addGameOpen").addEventListener("click",()=>$("#addGameDialog").showModal());
 $("#addGameForm").addEventListener("submit",e=>e.preventDefault());
 $("#saveGame").addEventListener("click",e=>{e.preventDefault();const name=$("#newGameName").value.trim();if(!name)return;if(state.games.some(g=>g.name.toLowerCase()===name.toLowerCase())){toast("That game is already in your library");return}state.games.push({id:Date.now(),name,platform:$("#newGamePlatform").value,favorite:false});addActivity("Game added",`${name} added to your library`);addNotification("Armory updated",`${name} is now in your game library`);$("#newGameName").value="";$("#addGameDialog").close();save();toast("Game added to your library")});
-$("#addFriend").addEventListener("click",()=>{const name=$("#friendName").value.trim();if(!name){toast("Enter a gamer tag first");return}if(state.friends.some(f=>f.name.toLowerCase()===name.toLowerCase())){toast("That friend is already added");return}state.friends.push({name,platform:$("#friendPlatform").value});addActivity("Squad contact added",`${name} joined your local friends list`);$("#friendName").value="";save();toast("Friend added")});
+$("#addFriend").addEventListener("click",()=>{const name=$("#friendName").value.trim();if(!name){toast("Enter a gamer tag first");return}if(state.friends.some(f=>f.name.toLowerCase()===name.toLowerCase())){toast("That local contact is already added");return}state.friends.push({name,platform:$("#friendPlatform").value});addActivity("Local contact added",`${name} was saved on this device`);$("#friendName").value="";save();toast("Local contact saved — use FIND PLAYERS for online requests")});
 $("#sendMessage").addEventListener("click",()=>{const text=$("#chatMessage").value.trim();if(!text){toast("Write a message first");return}state.messages.push({name:state.playerName,text,at:Date.now()});addActivity("Squad note posted","A new message was added to your device chat board");if(state.messages.length>50)state.messages=state.messages.slice(-50);$("#chatMessage").value="";save();toast("Squad note posted")});
 $("#createSquad").addEventListener("click",()=>{const game=$("#squadGame").value.trim();if(!game){toast("Enter a game first");return}state.squads.unshift({game,note:$("#squadNote").value.trim()});addActivity("Squad card created",`${game} squad plan is ready`);$("#squadGame").value="";$("#squadNote").value="";state.quests.find(q=>q.id===4).done=true;save();toast("Squad card created")});
 $("#saveProfile").addEventListener("click",()=>{state.playerName=$("#playerName").value.trim().slice(0,20)||"PLAYER 001";state.profileBio=$("#profileBio").value.trim().slice(0,100);addActivity("Player profile updated","Your gamer identity was saved");save();document.dispatchEvent(new CustomEvent("nexus-profile-save",{detail:{display_name:state.playerName,bio:state.profileBio}}));toast("Profile saved")});
@@ -301,7 +301,7 @@ window.NEXUS_APP = {
 };
 window.addEventListener("nexus-cloud-restore", (event) => {
   if (window.NEXUS_APP?.applyCloudState(event.detail)) {
-    localStorage.setItem("nexusGG.v14.localUpdatedAt", String(Date.now()));
+    localStorage.setItem("nexusGG.v13.localUpdatedAt", String(Date.now()));
   }
 });
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}

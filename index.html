@@ -79,19 +79,12 @@
 
       <section class="page" id="squadPage">
         <div class="page-title"><div class="eyebrow">TEAM UP</div><h1>FIND YOUR <span class="accent">SQUAD</span></h1><p>Make a plan, find your people, and play.</p></div>
-        <div class="section-heading"><div><div class="eyebrow">NEXUS ONLINE NETWORK</div><h2>FIND REAL PLAYERS</h2></div><span class="live-pill">ONLINE</span></div>
-        <div class="form-card nexus-social-panel">
-          <div class="nexus-discovery-controls"><b>PROFILE DISCOVERABILITY</b><small>Choose whether signed-in NEXUS players can find your public profile.</small><div class="nexus-discovery-buttons"><button class="primary-btn" id="nexusEnableDiscoverable" type="button">MAKE DISCOVERABLE</button><button class="wide-outline" id="nexusHideDiscoverable" type="button">HIDE PROFILE</button></div></div>
-          <label for="nexusPlayerSearch">SEARCH GAMER TAG OR DISPLAY NAME</label>
-          <input id="nexusPlayerSearch" maxlength="40" placeholder="Enter at least 2 characters">
-          <button class="primary-btn full" id="nexusPlayerSearchButton">⌕ SEARCH PLAYERS</button>
-          <p id="socialStatus" class="fine-print" role="status">SIGN IN TO USE REAL NEXUS FRIENDS</p>
-        </div>
-        <div id="nexusPlayerResults" class="stack"></div>
-        <div class="section-heading"><div><div class="eyebrow">YOUR ONLINE NETWORK</div><h2>FRIENDS & REQUESTS</h2></div><button class="text-btn" id="nexusRefreshFriends" type="button">REFRESH</button></div>
-        <div id="nexusOnlineFriends" class="stack"><div class="empty-state">Sign in to connect with other NEXUS players.</div></div>
-        <div class="section-heading"><div><div class="eyebrow">YOUR DEVICE CONTACTS</div><h2>LOCAL FRIENDS LIST</h2></div><span class="live-pill">LOCAL</span></div>
-        <div class="form-card"><label for="friendName">GAMER TAG</label><input id="friendName" maxlength="20" placeholder="Add a friend's gamer tag"><label for="friendPlatform">PLATFORM</label><select id="friendPlatform"><option>PlayStation</option><option>Xbox</option><option>PC</option><option>Mobile</option></select><button class="primary-btn full" id="addFriend">＋ ADD FRIEND</button></div>
+        <div class="section-heading"><div><div class="eyebrow">PHASE 2B / ONLINE NETWORK</div><h2>FIND PLAYERS</h2></div><span class="live-pill" id="socialConnection">ACCOUNT REQUIRED</span></div>
+        <div class="form-card"><p>Search public NEXUS profiles by username or display name. Both players need to be signed in.</p><label for="onlinePlayerSearch">PLAYER NAME OR USERNAME</label><input id="onlinePlayerSearch" maxlength="40" placeholder="Search NEXUS players…"><div id="onlineSearchResults" class="stack" aria-live="polite"></div></div>
+        <div class="section-heading"><div><div class="eyebrow">YOUR NETWORK</div><h2>ONLINE FRIEND REQUESTS</h2></div><button class="text-btn" id="refreshOnlineFriends">REFRESH</button></div>
+        <div id="onlineFriendList" class="stack"><div class="empty-state">Sign in to load your online friend requests.</div></div>
+        <div class="section-heading"><div><div class="eyebrow">YOUR NETWORK</div><h2>LOCAL FRIENDS LIST</h2></div><span class="live-pill">DEVICE ONLY</span></div>
+        <div class="form-card"><label for="friendName">GAMER TAG</label><input id="friendName" maxlength="20" placeholder="Add a local contact"><label for="friendPlatform">PLATFORM</label><select id="friendPlatform"><option>PlayStation</option><option>Xbox</option><option>PC</option><option>Mobile</option></select><button class="primary-btn full" id="addFriend">＋ ADD LOCAL CONTACT</button></div>
         <div id="friendList" class="stack"></div>
         <div class="section-heading"><div><div class="eyebrow">SQUAD MESSAGES</div><h2>CHAT BOARD</h2></div><span class="live-pill">DEVICE ONLY</span></div>
         <div class="form-card"><label for="chatMessage">MESSAGE</label><textarea id="chatMessage" rows="2" maxlength="240" placeholder="Write a squad note…"></textarea><button class="primary-btn full" id="sendMessage">POST MESSAGE</button></div>
@@ -198,7 +191,7 @@
         <div class="profile-card"><div class="avatar" id="profileAvatar">N</div><div class="profile-name" id="profileNameDisplay">PLAYER 001</div><div class="profile-rank" id="profileLevel">LEVEL 1 · NEXUS MEMBER</div><p class="profile-bio-display" id="profileBioDisplay">Your gaming story starts here.</p><div class="profile-xp"><div><b id="profileXP">0 XP</b><small> NEXT LEVEL</small></div><div class="progress-track"><div id="profileXPBar"></div></div></div><div class="profile-stats"><div><b id="profileGames">0</b><small>GAMES</small></div><div><b id="profileFavs">0</b><small>FAVORITES</small></div><div><b id="profileQuests">0</b><small>QUESTS</small></div></div></div>
         <div class="form-card"><label for="playerName">GAMER TAG</label><input id="playerName" maxlength="20" placeholder="Enter your gamer tag"><label for="profileBio">BIO</label><textarea id="profileBio" rows="2" maxlength="100" placeholder="What do you play?"></textarea><button class="primary-btn full" id="saveProfile">SAVE PROFILE</button></div>
         <div class="section-heading"><div><div class="eyebrow">PLAYER TROPHIES</div><h2>BADGE COLLECTION</h2></div></div><div id="profileBadges" class="achievement-grid"></div>
-        <div class="settings-row"><div><b>APP VERSION</b><small>NEXUS.GG 13.0.0 CLOUD SYNC 2.0</small></div><span>●</span></div>
+        <div class="settings-row"><div><b>APP VERSION</b><small>NEXUS.GG 14.0.0 REAL FRIENDS</small></div><span>●</span></div>
         <div class="section-heading"><div><div class="eyebrow">PHASE 2A / CLOUD IDENTITY</div><h2>NEXUS ACCOUNT</h2></div><span class="live-pill" id="cloudStatus">NOT CONNECTED</span></div>
         <div class="form-card" id="nexusAccountCard">
           <p id="accountMessage">Create a NEXUS account or sign in. Email confirmation may be required.</p>

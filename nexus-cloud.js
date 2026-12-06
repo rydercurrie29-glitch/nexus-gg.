@@ -2,7 +2,7 @@ import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './supabase-config.js';
 
 const SESSION_KEY = 'nexusGG.auth.session.v1';
 const SAVE_KEY = 'app_state_v12'; // Keep the existing cloud row so V12 saves migrate forward.
-const LOCAL_UPDATED_KEY = 'nexusGG.v14.localUpdatedAt';
+const LOCAL_UPDATED_KEY = 'nexusGG.v13.localUpdatedAt';
 let syncTimer = null;
 let syncing = false;
 let pendingSave = false;
@@ -60,7 +60,7 @@ async function request(path, current, options = {}, retry = true) {
 }
 function getLocalState() {
   if (window.NEXUS_APP?.getState) return window.NEXUS_APP.getState();
-  try { return JSON.parse(localStorage.getItem('nexusGG.v14') || localStorage.getItem('nexusGG.v13') || localStorage.getItem('nexusGG.v12') || '{}'); }
+  try { return JSON.parse(localStorage.getItem('nexusGG.v13') || localStorage.getItem('nexusGG.v12') || '{}'); }
   catch { return {}; }
 }
 function setStatusForAccount() {

@@ -1,131 +1,23 @@
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './supabase-config.js';
-
-const SESSION_KEY = 'nexusGG.auth.session.v1';
-const $ = (id) => document.getElementById(id);
-const statusEl = () => $('socialStatus');
-let busy = false;
-
-function session() {
-  try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); }
-  catch { return null; }
-}
-function say(message, tone = '') {
-  const el = statusEl();
-  if (el) { el.textContent = message; el.dataset.tone = tone; }
-}
-function headers(token) {
-  return { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
-}
-async function api(path, current, options = {}) {
-  const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
-    ...options,
-    headers: { ...headers(current.access_token), ...(options.headers || {}) }
-  });
-  const body = await response.text();
-  let data = null;
-  try { data = body ? JSON.parse(body) : null; } catch { data = body; }
-  if (!response.ok) throw new Error(data?.message || data?.details || data?.hint || `Request failed (${response.status})`);
-  return data;
-}
-function node(tag, className, text) {
-  const el = document.createElement(tag);
-  if (className) el.className = className;
-  if (text !== undefined) el.textContent = text;
-  return el;
-}
-function playerCard(player, actionLabel, action, disabled = false, detail = '') {
-  const card = node('article', 'game-row nexus-online-player');
-  const avatar = node('div', 'game-art', (player.display_name || player.username || '?').slice(0, 1).toUpperCase());
-  const info = node('div', 'game-info');
-  info.append(node('b', '', player.display_name || player.username || 'NEXUS PLAYER'));
-  info.append(node('small', '', `@${player.username || 'player'}${detail ? ` · ${detail}` : ''}`));
-  const button = node('button', 'remove-friend', actionLabel);
-  button.type = 'button'; button.disabled = disabled;
-  button.addEventListener('click', action);
-  card.append(avatar, info, button);
-  return card;
-}
-function currentSession() {
-  const s = session();
-  return s?.access_token && s?.user?.id ? s : null;
-}
-async function searchPlayers() {
-  if (busy) return;
-  const current = currentSession();
-  if (!current) { say('SIGN IN TO SEARCH NEXUS PLAYERS', 'error'); return; }
-  const term = $('nexusPlayerSearch')?.value.trim() || '';
-  const results = $('nexusPlayerResults');
-  if (term.length < 2) { say('ENTER AT LEAST 2 CHARACTERS'); return; }
-  busy = true; say('SEARCHING NEXUS…'); results.replaceChildren();
-  try {
-    const rows = await api('rpc/search_public_profiles', current, { method: 'POST', body: JSON.stringify({ p_search: term, p_limit: 20 }) });
-    if (!Array.isArray(rows) || !rows.length) results.append(node('div', 'empty-state', 'No discoverable players found.'));
-    else rows.forEach(player => {
-      const card = playerCard(player, 'ADD FRIEND', async (event) => {
-        event.currentTarget.disabled = true;
-        try {
-          await api('rpc/send_friend_request', current, { method: 'POST', body: JSON.stringify({ p_receiver_id: player.id }) });
-          say(`FRIEND REQUEST SENT TO @${player.username}`, 'success');
-          await loadFriends();
-        } catch (error) { say(error.message, 'error'); event.currentTarget.disabled = false; }
-      });
-      results.append(card);
-    });
-    say(`${rows.length} PLAYER${rows.length === 1 ? '' : 'S'} FOUND`, 'success');
-  } catch (error) { say(`PLAYER SEARCH ERROR · ${error.message}`, 'error'); }
-  finally { busy = false; }
-}
-async function loadFriends() {
-  const current = currentSession();
-  const host = $('nexusOnlineFriends');
-  if (!current || !host) { if (host) host.replaceChildren(node('div', 'empty-state', 'Sign in to see your online NEXUS friend requests.')); return; }
-  try {
-    const rows = await api('rpc/get_friend_profiles', current, { method: 'POST', body: '{}' });
-    host.replaceChildren();
-    if (!Array.isArray(rows) || !rows.length) host.append(node('div', 'empty-state', 'No online friend requests or friends yet. Search for a player above.'));
-    (rows || []).forEach(item => {
-      const detail = item.request_status === 'accepted' ? 'FRIENDS' : `${item.request_direction === 'received' ? 'INCOMING' : 'SENT'} · PENDING`;
-      if (item.request_status === 'accepted') {
-        host.append(playerCard(item, 'CONNECTED', () => {}, true, detail));
-      } else if (item.request_direction === 'received') {
-        const card = node('article', 'game-row nexus-online-player');
-        const avatar = node('div', 'game-art', (item.display_name || item.username || '?').slice(0,1).toUpperCase());
-        const info = node('div', 'game-info'); info.append(node('b','',item.display_name || item.username || 'NEXUS PLAYER'), node('small','',`@${item.username || 'player'} · INCOMING REQUEST`));
-        const actions = node('div','nexus-social-actions');
-        for (const [label, status] of [['ACCEPT','accepted'],['DECLINE','declined']]) {
-          const b=node('button','remove-friend',label); b.type='button';
-          b.addEventListener('click', async () => { b.disabled=true; try { await api('rpc/respond_to_friend_request', current, {method:'POST',body:JSON.stringify({p_request_id:item.request_id,p_status:status})}); say(`REQUEST ${status.toUpperCase()}`, 'success'); await loadFriends(); } catch(e) { say(e.message,'error'); b.disabled=false; } });
-          actions.append(b);
-        }
-        card.append(avatar,info,actions); host.append(card);
-      } else {
-        host.append(playerCard(item, 'PENDING', () => {}, true, detail));
-      }
-    });
-  } catch (error) { say(`FRIEND LIST ERROR · ${error.message}`, 'error'); }
-}
-async function setDiscoverable(enabled) {
-  const current = currentSession();
-  if (!current) { say('SIGN IN TO CHANGE PROFILE DISCOVERABILITY', 'error'); $('nexusDiscoverable').checked = false; return; }
-  const controls = [$('nexusEnableDiscoverable'), $('nexusHideDiscoverable')]; controls.forEach(button => { if (button) button.disabled = true; })
-  try {
-    await api(`profiles?id=eq.${encodeURIComponent(current.user.id)}`, current, {
-      method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ discoverable: enabled })
-    });
-    say(enabled ? 'YOUR PROFILE IS DISCOVERABLE' : 'YOUR PROFILE IS HIDDEN FROM SEARCH', 'success');
-  } catch (error) { say(`PRIVACY UPDATE ERROR · ${error.message}`, 'error'); }
-  finally { controls.forEach(button => { if (button) button.disabled = false; }); }
-}
-function refresh() {
-  if (!currentSession()) { say('SIGN IN TO USE REAL NEXUS FRIENDS'); $('nexusOnlineFriends')?.replaceChildren(node('div','empty-state','Sign in to connect with other NEXUS players.')); return; }
-  say('ACCOUNT CONNECTED · REAL PLAYER NETWORK');
-  loadFriends();
-}
-$('nexusPlayerSearchButton')?.addEventListener('click', searchPlayers);
-$('nexusPlayerSearch')?.addEventListener('keydown', e => { if (e.key === 'Enter') searchPlayers(); });
-$('nexusEnableDiscoverable')?.addEventListener('click', () => setDiscoverable(true));
-$('nexusHideDiscoverable')?.addEventListener('click', () => setDiscoverable(false));
-$('nexusRefreshFriends')?.addEventListener('click', loadFriends);
-window.addEventListener('nexus-auth-changed', refresh);
-document.addEventListener('DOMContentLoaded', refresh);
-refresh();
+const SESSION_KEY='nexusGG.auth.session.v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let searchTimer=null, busy=false;
+function session(){try{return JSON.parse(localStorage.getItem(SESSION_KEY)||'null')}catch{return null}}
+function headers(s,extra={}){return {apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:`Bearer ${s.access_token}`,'Content-Type':'application/json',...extra}}
+async function api(path,opts={}){const s=session();if(!s?.access_token||!s?.user?.id)throw Error('Sign in to your NEXUS account first.');const r=await fetch(`${SUPABASE_URL}/rest/v1/${path}`,{...opts,headers:headers(s,opts.headers||{})});const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch{d=t}if(!r.ok)throw Error(d?.message||d?.hint||d?.details||`Request failed (${r.status})`);return d}
+function msg(el,text){if(el)el.textContent=text}
+function signedIn(){return !!session()?.access_token}
+async function searchPlayers(){const q=$('onlinePlayerSearch')?.value.trim()||'',host=$('onlineSearchResults');if(!host)return;if(q.length<2){host.innerHTML='<div class="empty-state">Type at least 2 characters to search.</div>';return}if(!signedIn()){host.innerHTML='<div class="empty-state">Sign in to search NEXUS players.</div>';return}host.innerHTML='<div class="empty-state">Searching NEXUS…</div>';try{const rows=await api('rpc/search_public_profiles',{method:'POST',body:JSON.stringify({p_search:q,p_limit:20})});const me=session()?.user?.id;host.innerHTML=(rows||[]).filter(p=>p.id!==me).map(p=>`<article class="game-row"><div class="game-art">${esc((p.display_name||p.username||'?').slice(0,1).toUpperCase())}</div><div class="game-info"><b>${esc(p.display_name)}</b><small>@${esc(p.username)}</small></div><button class="primary-btn" data-send-request="${esc(p.id)}">ADD</button></article>`).join('')||'<div class="empty-state">No discoverable players matched that search.</div>';}catch(e){host.innerHTML=`<div class="empty-state">Search error: ${esc(e.message)}</div>`}}
+async function loadFriends(){const host=$('onlineFriendList');if(!host)return;const badge=$('socialConnection');if(!signedIn()){msg(badge,'ACCOUNT REQUIRED');host.innerHTML='<div class="empty-state">Sign in to load online friend requests.</div>';return}msg(badge,'CONNECTED');host.innerHTML='<div class="empty-state">Loading online friends…</div>';try{const rows=await api('rpc/get_friend_profiles',{method:'POST',body:'{}'});host.innerHTML=(rows||[]).map(f=>{const incoming=f.request_direction==='received'&&f.request_status==='pending';const accepted=f.request_status==='accepted';return `<article class="game-row"><div class="game-art">${esc((f.display_name||f.username||'?').slice(0,1).toUpperCase())}</div><div class="game-info"><b>${esc(f.display_name)}</b><small>@${esc(f.username)} · ${accepted?'FRIENDS':incoming?'INCOMING REQUEST':'REQUEST SENT'}</small></div>${incoming?`<button class="primary-btn" data-respond="${esc(f.request_id)}" data-status="accepted">ACCEPT</button><button class="wide-outline" data-respond="${esc(f.request_id)}" data-status="declined">DECLINE</button>`:''}</article>`}).join('')||'<div class="empty-state">No online friend requests yet. Search for a player above.</div>';}catch(e){host.innerHTML=`<div class="empty-state">Could not load online friends: ${esc(e.message)}</div>`}}
+async function sendFriendRequest(receiverId){if(busy)return;busy=true;try{await api('rpc/send_friend_request',{method:'POST',body:JSON.stringify({p_receiver_id:receiverId})});msg($('onlineSearchResults'),'Friend request sent!');await loadFriends();}catch(e){alert(`Could not send friend request: ${e.message}`)}finally{busy=false}}
+async function respond(id,status){if(busy)return;busy=true;try{await api('rpc/respond_to_friend_request',{method:'POST',body:JSON.stringify({p_request_id:id,p_response:status})});await loadFriends()}catch(e){alert(`Could not update request: ${e.message}`)}finally{busy=false}}
+async function loadOwnProfile(){if(!signedIn())return;const s=session();try{const rows=await api(`profiles?id=eq.${encodeURIComponent(s.user.id)}&select=username,display_name,bio,discoverable&limit=1`);const p=rows?.[0];if(!p)return;let box=$('myNexusIdentity');if(!box){box=document.createElement('div');box.id='myNexusIdentity';box.className='form-card';const profile=$('profilePage');const account=$('nexusAccountCard');if(profile&&account)account.parentNode.insertBefore(box,account);else return}box.innerHTML=`<div class="section-heading"><div><div class="eyebrow">PHASE 2B / ONLINE IDENTITY</div><h2>YOUR NEXUS ID</h2></div></div><p><b>USERNAME:</b> @${esc(p.username)}</p><label for="nexusDisplayName">DISPLAY NAME</label><input id="nexusDisplayName" maxlength="40" value="${esc(p.display_name||'')}"/><label for="nexusBio">BIO</label><textarea id="nexusBio" rows="2" maxlength="160">${esc(p.bio||'')}</textarea><label class="toggle-row"><span><b>PROFILE DISCOVERABLE</b><small>Allow signed-in players to find you</small></span><input id="nexusDiscoverable" type="checkbox" ${p.discoverable?'checked':''}></label><button class="primary-btn full" id="saveNexusIdentity">SAVE ONLINE PROFILE</button><small id="nexusIdentityStatus"></small>`;$('saveNexusIdentity').addEventListener('click',saveOwnProfile);$('nexusDiscoverable').addEventListener('change',saveOwnProfile)}catch(e){console.warn('NEXUS profile load:',e)}}
+async function saveOwnProfile(){const s=session();if(!s?.user?.id)return;const status=$('nexusIdentityStatus');try{const body={display_name:$('nexusDisplayName').value.trim()||'New Player',bio:$('nexusBio').value.trim(),discoverable:$('nexusDiscoverable').checked};await api(`profiles?id=eq.${encodeURIComponent(s.user.id)}`,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(body)});msg(status,body.discoverable?'Your Profile Is Discoverable':'Your profile is private.');}catch(e){msg(status,`Could not save profile: ${e.message}`)}}
+$('onlinePlayerSearch')?.addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(searchPlayers,350)});
+$('onlineSearchResults')?.addEventListener('click',e=>{const b=e.target.closest('[data-send-request]');if(b)sendFriendRequest(b.dataset.sendRequest)});
+$('onlineFriendList')?.addEventListener('click',e=>{const b=e.target.closest('[data-respond]');if(b)respond(b.dataset.respond,b.dataset.status)});
+$('refreshOnlineFriends')?.addEventListener('click',loadFriends);
+window.NEXUS_SOCIAL={sendFriendByTag:async tag=>{const q=String(tag||'').trim();if(q.length<2)return alert('Enter at least 2 characters.');const rows=await api('rpc/search_public_profiles',{method:'POST',body:JSON.stringify({p_search:q,p_limit:20})});const exact=(rows||[]).filter(p=>p.username?.toLowerCase()===q.toLowerCase()||p.display_name?.toLowerCase()===q.toLowerCase());if(exact.length!==1)return alert(exact.length?'More than one player matched. Use FIND PLAYERS and choose the correct account.':'No discoverable player found. Use FIND PLAYERS to search.');await sendFriendRequest(exact[0].id)}};
+function init(){loadOwnProfile();loadFriends()}
+window.addEventListener('nexus-auth-changed',init);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')init()});init();
