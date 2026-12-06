@@ -19,6 +19,7 @@
       <a class="brand" href="#" aria-label="NEXUS.GG home"><span class="brand-mark">N</span><span>NEXUS<span class="accent">.GG</span></span></a>
       <div class="top-actions">
         <span class="online-dot" id="connectionDot"></span>
+        <button class="icon-btn notification-btn" id="notificationsShortcut" aria-label="Open notifications">♢<span id="notificationCount" class="notification-count" hidden>0</span></button>
         <button class="icon-btn" id="profileShortcut" aria-label="Open profile">◉</button>
       </div>
     </header>
@@ -81,9 +82,9 @@
 
       <section class="page" id="profilePage">
         <div class="page-title"><div class="eyebrow">PLAYER IDENTITY</div><h1>YOUR <span class="accent">PROFILE</span></h1></div>
-        <div class="profile-card"><div class="avatar">N</div><div class="profile-name" id="profileNameDisplay">PLAYER 001</div><div class="profile-rank">NEXUS MEMBER</div><div class="profile-stats"><div><b id="profileGames">0</b><small>GAMES</small></div><div><b id="profileFavs">0</b><small>FAVORITES</small></div><div><b id="profileQuests">0</b><small>QUESTS</small></div></div></div>
-        <div class="form-card"><label for="playerName">GAMER TAG</label><input id="playerName" maxlength="20" placeholder="Enter your gamer tag"><button class="primary-btn full" id="saveProfile">SAVE PROFILE</button></div>
-        <div class="settings-row"><div><b>APP VERSION</b><small>NEXUS.GG 2.0.0</small></div><span>●</span></div>
+        <div class="profile-card"><div class="avatar" id="profileAvatar">N</div><div class="profile-name" id="profileNameDisplay">PLAYER 001</div><div class="profile-rank" id="profileLevel">LEVEL 1 · NEXUS MEMBER</div><p class="profile-bio-display" id="profileBioDisplay">Your gaming story starts here.</p><div class="profile-xp"><div><b id="profileXP">0 XP</b><small> NEXT LEVEL</small></div><div class="progress-track"><div id="profileXPBar"></div></div></div><div class="profile-stats"><div><b id="profileGames">0</b><small>GAMES</small></div><div><b id="profileFavs">0</b><small>FAVORITES</small></div><div><b id="profileQuests">0</b><small>QUESTS</small></div></div></div>
+        <div class="form-card"><label for="playerName">GAMER TAG</label><input id="playerName" maxlength="20" placeholder="Enter your gamer tag"><label for="profileBio">BIO</label><textarea id="profileBio" rows="2" maxlength="100" placeholder="What do you play?"></textarea><button class="primary-btn full" id="saveProfile">SAVE PROFILE</button></div>
+        <div class="settings-row"><div><b>APP VERSION</b><small>NEXUS.GG 3.0.0</small></div><span>●</span></div>
         <button class="wide-outline danger-outline" id="resetData">RESET APP DATA</button>
       </section>
     </main>
@@ -97,6 +98,11 @@
     </nav>
   </div>
 
+  <dialog id="notificationsDialog" class="modal">
+    <div class="modal-head"><div><div class="eyebrow">YOUR ACTIVITY</div><h2>NOTIFICATIONS</h2></div><button class="close-btn" id="closeNotifications" aria-label="Close">×</button></div>
+    <div id="notificationList" class="stack"></div>
+    <button class="wide-outline" id="clearNotifications">CLEAR NOTIFICATIONS</button>
+  </dialog>
   <dialog id="addGameDialog" class="modal">
     <form method="dialog" id="addGameForm">
       <div class="modal-head"><div><div class="eyebrow">EXPAND YOUR COLLECTION</div><h2>ADD A GAME</h2></div><button class="close-btn" value="cancel" aria-label="Close">×</button></div>

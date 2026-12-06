@@ -1,4 +1,4 @@
-NEXUS.GG — iPhone PWA starter
+NEXUS.GG — V3 iPhone PWA
 ================================
 
 WHAT THIS IS
@@ -8,13 +8,13 @@ It is not a native App Store app. It does not connect to Xbox, PlayStation, Epic
 FILES
 - index.html: app layout
 - styles.css: black/neon-red design
-- app.js: navigation, library, favorites, quests, profile, local storage
+- app.js: navigation, library, favorites, quests, local social features, profile, local storage
 - manifest.webmanifest: install metadata
 - sw.js: offline app-shell caching
 - icons/: app icons
 
 IMPORTANT
-The app saves its data in this browser on this device. Clearing Safari website data can remove saved app data.
+The app saves its data in this browser on this device. Clearing Safari website data can remove saved app data. V3 adds local friend contacts, an on-device chat board, profile bio, XP levels, local leaderboard, and an in-app activity/notification center. These features do not sync to other players or devices.
 The Google Fonts import is optional; the app uses system fonts as fallbacks.
 
 NO-COMPUTER SETUP (iPhone)
@@ -36,7 +36,7 @@ UPDATING
 Upload changed files to the same repository and commit them. Refresh the website. If an old version remains, close and reopen the Home Screen app.
 
 PRIVACY
-Game library, profile, favorites, quests, and squad cards are stored locally in browser storage.
+Game library, profile, friends list, messages, notifications, favorites, quests, and squad cards are stored locally in browser storage. Friends, chat, leaderboard, and notifications are local-only demonstrations; they are not real-time multiplayer services.
 Do not enter passwords, account tokens, or private information. Squad cards are local and are not sent to other players.
 
 TROUBLESHOOTING
