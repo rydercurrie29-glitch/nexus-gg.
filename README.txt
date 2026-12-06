@@ -20,3 +20,14 @@ IMPORTANT
 - The publishable key is intended for browser use. Never put a Supabase secret or service_role key in frontend files.
 - Do not share passwords, session tokens, or confirmation links.
 - Cloud save uses the current Supabase access token. If your session expires, sign in again.
+
+
+V13 CLOUD SYNC 2.0
+- Migrates local V12 app data into V13 without deleting the V12 copy.
+- Automatically uploads app changes while signed in and online.
+- Restores the saved cloud state on sign-in and when returning online.
+- Refreshes expired Supabase sessions when a refresh token is available.
+- Keeps the existing app_state_v12 cloud save row for continuity.
+- Cloud sync uses the existing cloud_saves table and its row-level security policies.
+- Existing local app data remains stored on this device; offline edits queue until connection returns.
+- This is account-scoped cloud save sync, not yet shared social data or live multiplayer.
