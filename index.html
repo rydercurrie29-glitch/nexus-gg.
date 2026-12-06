@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#08090e">
+  <meta name="description" content="NEXUS.GG OVERDRIVE — your next-generation gaming command center.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="NEXUS.GG">
@@ -11,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="styles.css">
-  <title>NEXUS.GG — Command Center V4</title>
+  <title>NEXUS.GG — OVERDRIVE</title>
 </head>
 <body>
   <div class="app-shell">
@@ -26,6 +27,22 @@
 
     <main>
       <section class="page active" id="homePage">
+        <div class="overdrive-head">
+          <div><div class="eyebrow">NEXUS NETWORK / SYSTEM ONLINE</div><h1>OVER<span class="accent">DRIVE</span></h1><p>YOUR COMMAND. YOUR GAME. YOUR LEGACY.</p></div>
+          <div class="system-orb"><span>NGG</span><i></i></div>
+        </div>
+        <div class="overdrive-banner"><div class="banner-scan"></div><div class="eyebrow">PLAYER STATUS · ACTIVE SESSION</div><h2 id="welcomeGamer">WELCOME, PLAYER 001</h2><p>Ready when you are. Your next level starts here.</p><div class="banner-meta"><span><i class="status-light"></i> SYSTEM READY</span><span id="homeLevel">LEVEL 1</span></div></div>
+        <div class="overdrive-stats"><article><small>LIBRARY</small><b id="odGameCount">0</b><span>GAMES</span></article><article><small>PLAYER XP</small><b id="odXP">0</b><span>EXPERIENCE</span></article><article><small>ACHIEVED</small><b id="odAchievements">0</b><span>BADGES</span></article></div>
+        <div class="section-heading"><div><div class="eyebrow">PLAYER PROGRESSION</div><h2>LEVEL STATUS</h2></div><span class="live-pill">OVERDRIVE</span></div>
+        <div class="od-progress-card"><div class="progress-top"><b id="odRank">LEVEL 1 · ROOKIE</b><span id="odProgressText">0 / 250 XP</span></div><div class="progress-track"><div id="odProgressBar"></div></div><p>Earn XP by completing your in-app quests.</p></div>
+        <div class="section-heading"><div><div class="eyebrow">YOUR ARMORY</div><h2>FEATURED GAMES</h2></div><button class="text-btn" data-go="games">OPEN LIBRARY →</button></div>
+        <div id="featuredGames" class="featured-games"></div>
+        <div class="section-heading"><div><div class="eyebrow">UNLOCK YOUR STATUS</div><h2>ACHIEVEMENTS</h2></div><span class="live-pill">BADGE SYSTEM</span></div>
+        <div id="achievementGrid" class="achievement-grid"></div>
+        <div class="section-heading"><div><div class="eyebrow">RECENT OPERATIONS</div><h2>ACTIVITY FEED</h2></div><span class="live-pill">ON DEVICE</span></div>
+        <div id="activityFeed" class="stack"></div>
+        <div class="section-heading"><div><div class="eyebrow">V4 COMMAND CENTER</div><h2>QUICK DEPLOY</h2></div></div>
+        <div class="quick-deploy"><button data-go="games"><span>▣</span>GAME LIBRARY</button><button data-go="squad"><span>⌘</span>SQUAD HQ</button><button data-go="quests"><span>⚡</span>CHALLENGES</button><button id="homeNotifications"><span>♢</span>ALERTS</button></div>
         <div class="hero">
           <div class="eyebrow">YOUR GAMING UNIVERSE</div>
           <h1>LEVEL UP<br><span class="accent">YOUR GAME.</span></h1>
@@ -44,36 +61,6 @@
           <article class="stat-card"><span class="stat-icon">★</span><strong id="favoriteCount">0</strong><small>FAVORITES</small></article>
           <article class="stat-card"><span class="stat-icon">⚡</span><strong id="questCount">0</strong><small>QUESTS DONE</small></article>
         </div>
-
-
-        <section class="v4-command" aria-label="V4 command center">
-          <div class="section-heading"><div><div class="eyebrow">COMMAND CENTER · V4</div><h2>YOUR MISSION CONTROL</h2></div><span class="live-pill">LIVE UI</span></div>
-          <div class="v4-shortcuts">
-            <button class="shortcut-card" data-go="games"><span>▣</span><b>GAME LIBRARY</b><small>Manage games</small></button>
-            <button class="shortcut-card" data-go="squad"><span>⌘</span><b>SQUAD HQ</b><small>Friends & chat</small></button>
-            <button class="shortcut-card" data-go="quests"><span>⚡</span><b>CHALLENGES</b><small>Earn XP</small></button>
-            <button class="shortcut-card" id="v4Notifications"><span>♢</span><b>ALERTS</b><small>Open notifications</small></button>
-          </div>
-          <div class="v4-widget-controls">
-            <span class="eyebrow">CUSTOMIZE WIDGETS</span>
-            <label><input type="checkbox" data-widget-toggle="xp" checked> XP OVERVIEW</label>
-            <label><input type="checkbox" data-widget-toggle="daily" checked> DAILY CHALLENGES</label>
-            <label><input type="checkbox" data-widget-toggle="activity" checked> ACTIVITY FEED</label>
-          </div>
-          <article class="v4-panel" id="v4XpWidget">
-            <div class="v4-panel-head"><div><div class="eyebrow">PLAYER PROGRESSION</div><h3>XP COMMAND</h3></div><span class="xp" id="v4LevelLabel">LEVEL 1</span></div>
-            <div class="v4-xp-row"><strong id="v4TotalXP">0 XP</strong><span id="v4NextXP">250 XP TO NEXT LEVEL</span></div>
-            <div class="progress-track"><div id="v4XPBar"></div></div>
-          </article>
-          <article class="v4-panel" id="v4DailyWidget">
-            <div class="v4-panel-head"><div><div class="eyebrow">TODAY'S OBJECTIVES</div><h3>DAILY CHALLENGES</h3></div><span class="live-pill">LOCAL</span></div>
-            <div id="v4DailyChallenges" class="v4-challenges"></div>
-          </article>
-          <article class="v4-panel" id="v4ActivityWidget">
-            <div class="v4-panel-head"><div><div class="eyebrow">RECENT EVENTS</div><h3>ACTIVITY FEED</h3></div><span class="live-pill">ON DEVICE</span></div>
-            <div id="v4ActivityFeed" class="v4-activity"></div>
-          </article>
-        </section>
 
         <div class="section-heading"><div><div class="eyebrow">YOUR COLLECTION</div><h2>RECENT GAMES</h2></div><button class="text-btn" data-go="games">VIEW ALL →</button></div>
         <div id="recentGames" class="game-list"></div>
@@ -114,7 +101,8 @@
         <div class="page-title"><div class="eyebrow">PLAYER IDENTITY</div><h1>YOUR <span class="accent">PROFILE</span></h1></div>
         <div class="profile-card"><div class="avatar" id="profileAvatar">N</div><div class="profile-name" id="profileNameDisplay">PLAYER 001</div><div class="profile-rank" id="profileLevel">LEVEL 1 · NEXUS MEMBER</div><p class="profile-bio-display" id="profileBioDisplay">Your gaming story starts here.</p><div class="profile-xp"><div><b id="profileXP">0 XP</b><small> NEXT LEVEL</small></div><div class="progress-track"><div id="profileXPBar"></div></div></div><div class="profile-stats"><div><b id="profileGames">0</b><small>GAMES</small></div><div><b id="profileFavs">0</b><small>FAVORITES</small></div><div><b id="profileQuests">0</b><small>QUESTS</small></div></div></div>
         <div class="form-card"><label for="playerName">GAMER TAG</label><input id="playerName" maxlength="20" placeholder="Enter your gamer tag"><label for="profileBio">BIO</label><textarea id="profileBio" rows="2" maxlength="100" placeholder="What do you play?"></textarea><button class="primary-btn full" id="saveProfile">SAVE PROFILE</button></div>
-        <div class="settings-row"><div><b>APP VERSION</b><small>NEXUS.GG 4.0.0</small></div><span>●</span></div>
+        <div class="section-heading"><div><div class="eyebrow">PLAYER TROPHIES</div><h2>BADGE COLLECTION</h2></div></div><div id="profileBadges" class="achievement-grid"></div>
+        <div class="settings-row"><div><b>APP VERSION</b><small>NEXUS.GG 5.0.0 OVERDRIVE</small></div><span>●</span></div>
         <button class="wide-outline danger-outline" id="resetData">RESET APP DATA</button>
       </section>
     </main>

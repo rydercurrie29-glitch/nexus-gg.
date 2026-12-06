@@ -1,4 +1,4 @@
-NEXUS.GG — V4 iPhone PWA
+NEXUS.GG — V3 iPhone PWA
 ================================
 
 WHAT THIS IS
@@ -8,13 +8,13 @@ It is not a native App Store app. It does not connect to Xbox, PlayStation, Epic
 FILES
 - index.html: app layout
 - styles.css: black/neon-red design
-- app.js: navigation, library, favorites, quests, local social features, profile, V4 Command Center widgets, local storage
+- app.js: navigation, library, favorites, quests, local social features, profile, local storage
 - manifest.webmanifest: install metadata
 - sw.js: offline app-shell caching
 - icons/: app icons
 
 IMPORTANT
-The app saves its data in this browser on this device. Clearing Safari website data can remove saved app data. V3 adds local friend contacts, an on-device chat board, profile bio, XP levels, local leaderboard, and an in-app activity/notification center. V4 adds customizable Home Screen widgets, quick navigation, a local activity feed, daily challenge XP, and an XP command panel. These features do not sync to other players or devices.
+The app saves its data in this browser on this device. Clearing Safari website data can remove saved app data. V3 adds local friend contacts, an on-device chat board, profile bio, XP levels, local leaderboard, and an in-app activity/notification center. These features do not sync to other players or devices.
 The Google Fonts import is optional; the app uses system fonts as fallbacks.
 
 NO-COMPUTER SETUP (iPhone)
@@ -43,3 +43,11 @@ TROUBLESHOOTING
 - If Add to Home Screen is missing, use Safari (not an in-app browser) and make sure the site is HTTPS.
 - If the page looks old after an update, close the app and reopen it. Service worker caching may take a moment to update.
 - The app shell is cached for offline use after the first successful online visit. External fonts may not load offline.
+
+
+NEXUS.GG V5 — OVERDRIVE
+This release adds the futuristic Overdrive dashboard, player progression display, featured game tiles, local achievement badges, activity feed, and quick-deploy shortcuts. Existing V4/V3 local data is migrated on this device when the app is opened.
+
+All profile, friends, messages, achievements, XP, and activity features are local to this device/browser. This release does not connect to PlayStation, Xbox, Steam, Epic, or live multiplayer services.
+
+To update GitHub Pages: keep a backup of your current files, extract this ZIP, upload and commit the six root files (index.html, styles.css, app.js, sw.js, manifest.webmanifest, README.txt), and leave your existing icons folder in place. Then reopen the site in Safari.
