@@ -1,4 +1,4 @@
-const KEY = "nexusGG.v13";
+const KEY = "nexusGG.v14";
 const defaultState = {
   games: [
     {id:1,name:"Grand Theft Auto V",platform:"PlayStation",favorite:false},
@@ -40,11 +40,11 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 function loadState(){
   try {
-    const saved=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("nexusGG.v12")||localStorage.getItem("nexusGG.v11")||localStorage.getItem("nexusGG.v10")||localStorage.getItem("nexusGG.v9")||localStorage.getItem("nexusGG.v8")||localStorage.getItem("nexusGG.v7")||localStorage.getItem("nexusGG.v6")||localStorage.getItem("nexusGG.v5")||localStorage.getItem("nexusGG.v4")||localStorage.getItem("nexusGG.v3")||localStorage.getItem("nexusGG.v2")||localStorage.getItem("nexusGG.v1")||"{}");
+    const saved=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("nexusGG.v13")||localStorage.getItem("nexusGG.v12")||localStorage.getItem("nexusGG.v11")||localStorage.getItem("nexusGG.v10")||localStorage.getItem("nexusGG.v9")||localStorage.getItem("nexusGG.v8")||localStorage.getItem("nexusGG.v7")||localStorage.getItem("nexusGG.v6")||localStorage.getItem("nexusGG.v5")||localStorage.getItem("nexusGG.v4")||localStorage.getItem("nexusGG.v3")||localStorage.getItem("nexusGG.v2")||localStorage.getItem("nexusGG.v1")||"{}");
     return {...structuredClone(defaultState),...saved,notifications:Array.isArray(saved.notifications)?saved.notifications:[],profileBio:saved.profileBio||"",eliteIdentity:{...defaultState.eliteIdentity,...(saved.eliteIdentity||{})},gameStats:Array.isArray(saved.gameStats)?saved.gameStats:[],tournaments:Array.isArray(saved.tournaments)?saved.tournaments:[],theme:saved.theme||"red",pulse:Array.isArray(saved.pulse)?saved.pulse:[],dms:Array.isArray(saved.dms)?saved.dms:[],teams:Array.isArray(saved.teams)?saved.teams:[],events:Array.isArray(saved.events)?saved.events:[],highlights:Array.isArray(saved.highlights)?saved.highlights:[],blocked:Array.isArray(saved.blocked)?saved.blocked:[],cosmetics:Array.isArray(saved.cosmetics)?saved.cosmetics:[],creatorCards:Array.isArray(saved.creatorCards)?saved.creatorCards:[],moderationReports:Array.isArray(saved.moderationReports)?saved.moderationReports:[],dashboardWidgets:{featuredGames:true,achievementGrid:true,activityFeed:true,...(saved.dashboardWidgets||{})},privacy:{...defaultState.privacy,...(saved.privacy||{})},bannerStyle:saved.bannerStyle||"crimson",profileTitle:saved.profileTitle||"",reputation:Number(saved.reputation)||0,infinityMissions:Array.isArray(saved.infinityMissions)?saved.infinityMissions:[],infinityTopics:Array.isArray(saved.infinityTopics)?saved.infinityTopics:[]};
   } catch { return structuredClone(defaultState); }
 }
-function save(){localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem("nexusGG.v13.localUpdatedAt",String(Date.now()));render();renderDominion();renderInfinity();document.dispatchEvent(new Event("nexus-local-save"))}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));localStorage.setItem("nexusGG.v14.localUpdatedAt",String(Date.now()));render();renderDominion();renderInfinity();document.dispatchEvent(new Event("nexus-local-save"))}
 function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2100)}
 function addNotification(title,detail){state.notifications.unshift({title,detail,at:Date.now()});state.notifications=state.notifications.slice(0,30)}
@@ -301,7 +301,7 @@ window.NEXUS_APP = {
 };
 window.addEventListener("nexus-cloud-restore", (event) => {
   if (window.NEXUS_APP?.applyCloudState(event.detail)) {
-    localStorage.setItem("nexusGG.v13.localUpdatedAt", String(Date.now()));
+    localStorage.setItem("nexusGG.v14.localUpdatedAt", String(Date.now()));
   }
 });
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}

@@ -31,3 +31,13 @@ V13 CLOUD SYNC 2.0
 - Cloud sync uses the existing cloud_saves table and its row-level security policies.
 - Existing local app data remains stored on this device; offline edits queue until connection returns.
 - This is account-scoped cloud save sync, not yet shared social data or live multiplayer.
+
+
+V14 - REAL FRIENDS FOUNDATION
+- Adds real Supabase profile discovery using search_public_profiles.
+- Adds real friend requests using send_friend_request and respond_to_friend_request.
+- Loads online pending/accepted relationships using get_friend_profiles.
+- Adds a discoverability toggle for the signed-in profile.
+- Existing local friends, local chat board, and other local features remain separate.
+- Requires the existing Supabase SQL functions and profile discoverable column to be installed.
+- Real-time presence, cross-user chat, squad sync, and blocking UI are not included in this build.

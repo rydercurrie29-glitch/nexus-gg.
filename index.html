@@ -79,7 +79,18 @@
 
       <section class="page" id="squadPage">
         <div class="page-title"><div class="eyebrow">TEAM UP</div><h1>FIND YOUR <span class="accent">SQUAD</span></h1><p>Make a plan, find your people, and play.</p></div>
-        <div class="section-heading"><div><div class="eyebrow">YOUR NETWORK</div><h2>FRIENDS LIST</h2></div><span class="live-pill">LOCAL</span></div>
+        <div class="section-heading"><div><div class="eyebrow">NEXUS ONLINE NETWORK</div><h2>FIND REAL PLAYERS</h2></div><span class="live-pill">ONLINE</span></div>
+        <div class="form-card nexus-social-panel">
+          <div class="nexus-discovery-controls"><b>PROFILE DISCOVERABILITY</b><small>Choose whether signed-in NEXUS players can find your public profile.</small><div class="nexus-discovery-buttons"><button class="primary-btn" id="nexusEnableDiscoverable" type="button">MAKE DISCOVERABLE</button><button class="wide-outline" id="nexusHideDiscoverable" type="button">HIDE PROFILE</button></div></div>
+          <label for="nexusPlayerSearch">SEARCH GAMER TAG OR DISPLAY NAME</label>
+          <input id="nexusPlayerSearch" maxlength="40" placeholder="Enter at least 2 characters">
+          <button class="primary-btn full" id="nexusPlayerSearchButton">⌕ SEARCH PLAYERS</button>
+          <p id="socialStatus" class="fine-print" role="status">SIGN IN TO USE REAL NEXUS FRIENDS</p>
+        </div>
+        <div id="nexusPlayerResults" class="stack"></div>
+        <div class="section-heading"><div><div class="eyebrow">YOUR ONLINE NETWORK</div><h2>FRIENDS & REQUESTS</h2></div><button class="text-btn" id="nexusRefreshFriends" type="button">REFRESH</button></div>
+        <div id="nexusOnlineFriends" class="stack"><div class="empty-state">Sign in to connect with other NEXUS players.</div></div>
+        <div class="section-heading"><div><div class="eyebrow">YOUR DEVICE CONTACTS</div><h2>LOCAL FRIENDS LIST</h2></div><span class="live-pill">LOCAL</span></div>
         <div class="form-card"><label for="friendName">GAMER TAG</label><input id="friendName" maxlength="20" placeholder="Add a friend's gamer tag"><label for="friendPlatform">PLATFORM</label><select id="friendPlatform"><option>PlayStation</option><option>Xbox</option><option>PC</option><option>Mobile</option></select><button class="primary-btn full" id="addFriend">＋ ADD FRIEND</button></div>
         <div id="friendList" class="stack"></div>
         <div class="section-heading"><div><div class="eyebrow">SQUAD MESSAGES</div><h2>CHAT BOARD</h2></div><span class="live-pill">DEVICE ONLY</span></div>
@@ -235,5 +246,6 @@
   <script src="app.js"></script>
   <script type="module" src="nexus-auth.js"></script>
   <script type="module" src="nexus-cloud.js"></script>
+  <script type="module" src="nexus-social.js"></script>
 </body>
 </html>
