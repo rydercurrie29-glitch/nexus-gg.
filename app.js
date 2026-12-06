@@ -1,4 +1,4 @@
-const KEY = "nexusGG.v9";
+const KEY = "nexusGG.v10";
 const defaultState = {
   games: [
     {id:1,name:"Grand Theft Auto V",platform:"PlayStation",favorite:false},
@@ -40,7 +40,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 function loadState(){
   try {
-    const saved=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("nexusGG.v8")||localStorage.getItem("nexusGG.v7")||localStorage.getItem("nexusGG.v6")||localStorage.getItem("nexusGG.v5")||localStorage.getItem("nexusGG.v4")||localStorage.getItem("nexusGG.v3")||localStorage.getItem("nexusGG.v2")||localStorage.getItem("nexusGG.v1")||"{}");
+    const saved=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("nexusGG.v9")||localStorage.getItem("nexusGG.v8")||localStorage.getItem("nexusGG.v7")||localStorage.getItem("nexusGG.v6")||localStorage.getItem("nexusGG.v5")||localStorage.getItem("nexusGG.v4")||localStorage.getItem("nexusGG.v3")||localStorage.getItem("nexusGG.v2")||localStorage.getItem("nexusGG.v1")||"{}");
     return {...structuredClone(defaultState),...saved,notifications:Array.isArray(saved.notifications)?saved.notifications:[],profileBio:saved.profileBio||"",eliteIdentity:{...defaultState.eliteIdentity,...(saved.eliteIdentity||{})},gameStats:Array.isArray(saved.gameStats)?saved.gameStats:[],tournaments:Array.isArray(saved.tournaments)?saved.tournaments:[],theme:saved.theme||"red",pulse:Array.isArray(saved.pulse)?saved.pulse:[],dms:Array.isArray(saved.dms)?saved.dms:[],teams:Array.isArray(saved.teams)?saved.teams:[],events:Array.isArray(saved.events)?saved.events:[],highlights:Array.isArray(saved.highlights)?saved.highlights:[],blocked:Array.isArray(saved.blocked)?saved.blocked:[],cosmetics:Array.isArray(saved.cosmetics)?saved.cosmetics:[],creatorCards:Array.isArray(saved.creatorCards)?saved.creatorCards:[],moderationReports:Array.isArray(saved.moderationReports)?saved.moderationReports:[],dashboardWidgets:{featuredGames:true,achievementGrid:true,activityFeed:true,...(saved.dashboardWidgets||{})},privacy:{...defaultState.privacy,...(saved.privacy||{})},bannerStyle:saved.bannerStyle||"crimson",profileTitle:saved.profileTitle||"",reputation:Number(saved.reputation)||0,infinityMissions:Array.isArray(saved.infinityMissions)?saved.infinityMissions:[],infinityTopics:Array.isArray(saved.infinityTopics)?saved.infinityTopics:[]};
   } catch { return structuredClone(defaultState); }
 }
@@ -57,6 +57,7 @@ function go(page){
 }
 $$("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
 $$("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+const aiNav=document.getElementById("aiNav");if(aiNav)aiNav.addEventListener("click",()=>{go("dominion");setTimeout(()=>document.getElementById("aiCore")?.scrollIntoView({behavior:"smooth",block:"start"}),180)});
 $("#profileShortcut").addEventListener("click",()=>go("profile"));
 function renderGames(){
   const q=$("#gameSearch").value.toLowerCase();

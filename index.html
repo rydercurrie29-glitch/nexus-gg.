@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="styles.css">
-  <title>NEXUS.GG — DOMINION</title>
+  <title>NEXUS.GG — OMEGA</title>
 </head>
 <body>
   <div class="app-shell">
@@ -28,10 +28,10 @@
     <main>
       <section class="page active" id="homePage">
         <div class="overdrive-head">
-          <div><div class="eyebrow">NEXUS NETWORK / ASCENSION ONLINE</div><h1>OVER<span class="accent">DRIVE</span></h1><p>YOUR COMMAND. YOUR GAME. YOUR LEGACY.</p></div>
+          <div><div class="eyebrow">NEXUS.GG / OMEGA OPERATING SYSTEM</div><h1>ENTER THE <span class="accent">NEXUS.</span></h1><p>ONE PLAYER IDENTITY. YOUR ENTIRE GAMING WORLD.</p></div>
           <div class="system-orb"><span>NGG</span><i></i></div>
         </div>
-        <div class="overdrive-banner"><div class="banner-scan"></div><div class="eyebrow">PLAYER STATUS · ACTIVE SESSION</div><h2 id="welcomeGamer">WELCOME, PLAYER 001</h2><p>Ready when you are. Your next level starts here.</p><div class="banner-meta"><span><i class="status-light"></i> SYSTEM READY</span><span id="homeLevel">LEVEL 1</span></div></div>
+        <div class="overdrive-banner"><div class="banner-scan"></div><div class="eyebrow">OMEGA COMMAND / PLAYER STATUS</div><h2 id="welcomeGamer">WELCOME, PLAYER 001</h2><p>Your games, squad and progress — unified in one command center.</p><div class="banner-meta"><span><i class="status-light"></i> SYSTEM READY</span><span id="homeLevel">LEVEL 1</span></div></div>
         <div class="overdrive-stats"><article><small>LIBRARY</small><b id="odGameCount">0</b><span>GAMES</span></article><article><small>PLAYER XP</small><b id="odXP">0</b><span>EXPERIENCE</span></article><article><small>ACHIEVED</small><b id="odAchievements">0</b><span>BADGES</span></article></div>
         <div class="section-heading"><div><div class="eyebrow">PLAYER PROGRESSION</div><h2>LEVEL STATUS</h2></div><span class="live-pill">OVERDRIVE</span></div>
         <div class="od-progress-card"><div class="progress-top"><b id="odRank">LEVEL 1 · ROOKIE</b><span id="odProgressText">0 / 250 XP</span></div><div class="progress-track"><div id="odProgressBar"></div></div><p>Earn XP by completing your in-app quests.</p></div>
@@ -41,13 +41,13 @@
         <div id="achievementGrid" class="achievement-grid"></div>
         <div class="section-heading"><div><div class="eyebrow">RECENT OPERATIONS</div><h2>ACTIVITY FEED</h2></div><span class="live-pill">ON DEVICE</span></div>
         <div id="activityFeed" class="stack"></div>
-        <div class="section-heading"><div><div class="eyebrow">V8 DOMINION SYSTEMS</div><h2>QUICK DEPLOY</h2></div></div>
+        <div class="section-heading"><div><div class="eyebrow">OMEGA MODULES</div><h2>COMMAND DECK</h2></div><span class="live-pill">7 MODULES</span></div>
         <div class="quick-deploy"><button data-go="games"><span>▣</span>GAME LIBRARY</button><button data-go="squad"><span>⌘</span>SQUAD HQ</button><button data-go="quests"><span>⚡</span>CHALLENGES</button><button data-go="elite"><span>✦</span>ELITE CENTER</button><button data-go="community"><span>◈</span>COMMUNITY HUB</button><button data-go="quests"><span>⚡</span>QUESTS</button><button data-go="dominion"><span>⬡</span>DOMINION</button><button id="homeNotifications"><span>♢</span>ALERTS</button></div>
-        <div class="hero">
-          <div class="eyebrow">YOUR GAMING UNIVERSE</div>
-          <h1>LEVEL UP<br><span class="accent">YOUR GAME.</span></h1>
-          <p>Your games. Your squad. Your next victory.</p>
-          <button class="primary-btn" data-go="games">OPEN GAME LIBRARY <span>↗</span></button>
+        <div class="hero omega-hero">
+          <div class="eyebrow">THE OMEGA EXPERIENCE</div>
+          <h1>PLAY. BUILD.<br><span class="accent">ASCEND.</span></h1>
+          <p>Your personal gaming ecosystem starts here.</p>
+          <button class="primary-btn" data-go="games">EXPLORE YOUR GAMES <span>↗</span></button>
           <div class="hero-grid">
             <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
             <div class="hero-core">N<span>GG</span></div>
@@ -150,7 +150,7 @@
 
 
       <section class="page" id="dominionPage">
-        <div class="page-title"><div class="eyebrow">NEXUS.GG / V8 DOMINION</div><h1>DOMINION <span class="accent">CENTER</span></h1><p>Your gaming command layer. Configure, create, compete.</p></div>
+        <div class="page-title"><div class="eyebrow">NEXUS.GG / OMEGA CORE</div><h1>OMEGA <span class="accent">CONTROL</span></h1><p>Configure your player ecosystem, create and compete.</p></div>
         <div class="feature-panel"><div class="feature-symbol">⬡</div><div class="eyebrow">LIVE OPERATIONS</div><h2>SYSTEM STATUS</h2><p>Local app diagnostics and your recent NEXUS activity.</p><div class="dom-status-grid"><div><b id="domNetwork">ONLINE</b><small>NETWORK</small></div><div><b id="domStorage">READY</b><small>LOCAL STORAGE</small></div><div><b id="domGames">0</b><small>GAMES TRACKED</small></div></div></div>
         <div class="section-heading"><div><div class="eyebrow">NEXUS INDEX</div><h2>GLOBAL SEARCH</h2></div><span class="live-pill">YOUR DATA</span></div>
         <label class="search-box"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search games, friends, squads, posts…"></label><div id="globalSearchResults" class="stack"><div class="empty-state">Search across your saved NEXUS content.</div></div>
@@ -171,7 +171,7 @@
           <article><small>PLAY TIME</small><b id="infHours">0h</b></article>
           <article><small>MISSIONS</small><b id="infMissions">0/0</b></article>
         </div>
-        <div class="section-heading"><div><div class="eyebrow">SMART GAMEPLAN</div><h2>AI GAMING ASSISTANT</h2></div><span class="live-pill">LOCAL BETA</span></div>
+        <div class="section-heading" id="aiCore"><div><div class="eyebrow">OMEGA INTELLIGENCE</div><h2>AI GAMING ASSISTANT</h2></div><span class="live-pill">LOCAL BETA</span></div>
         <div class="form-card"><p class="fine-print">Get suggestions based on the games and goals you save in NEXUS. This is an on-device helper, not a connected AI service.</p><label for="infGoal">WHAT ARE YOU WORKING ON?</label><select id="infGoal"><option value="improve">Improve my gameplay</option><option value="squad">Find a squad activity</option><option value="variety">Try something different</option><option value="organize">Organize my gaming time</option></select><button class="primary-btn full" id="infGenerateTip">GENERATE GAMEPLAN</button><div id="infTip" class="info-card">Your personalized gameplan will appear here.</div></div>
         <div class="section-heading"><div><div class="eyebrow">SQUAD OPERATIONS</div><h2>MISSION BOARD</h2></div><span class="live-pill">TRACK PROGRESS</span></div>
         <div class="form-card"><label for="infMission">MISSION OBJECTIVE</label><input id="infMission" maxlength="65" placeholder="e.g. Complete three squad matches"><label for="infMissionDetail">MISSION NOTES</label><input id="infMissionDetail" maxlength="90" placeholder="Optional details"><button class="primary-btn full" id="infAddMission">CREATE SQUAD MISSION</button></div><div id="infMissionList" class="stack"></div>
@@ -187,7 +187,7 @@
         <div class="profile-card"><div class="avatar" id="profileAvatar">N</div><div class="profile-name" id="profileNameDisplay">PLAYER 001</div><div class="profile-rank" id="profileLevel">LEVEL 1 · NEXUS MEMBER</div><p class="profile-bio-display" id="profileBioDisplay">Your gaming story starts here.</p><div class="profile-xp"><div><b id="profileXP">0 XP</b><small> NEXT LEVEL</small></div><div class="progress-track"><div id="profileXPBar"></div></div></div><div class="profile-stats"><div><b id="profileGames">0</b><small>GAMES</small></div><div><b id="profileFavs">0</b><small>FAVORITES</small></div><div><b id="profileQuests">0</b><small>QUESTS</small></div></div></div>
         <div class="form-card"><label for="playerName">GAMER TAG</label><input id="playerName" maxlength="20" placeholder="Enter your gamer tag"><label for="profileBio">BIO</label><textarea id="profileBio" rows="2" maxlength="100" placeholder="What do you play?"></textarea><button class="primary-btn full" id="saveProfile">SAVE PROFILE</button></div>
         <div class="section-heading"><div><div class="eyebrow">PLAYER TROPHIES</div><h2>BADGE COLLECTION</h2></div></div><div id="profileBadges" class="achievement-grid"></div>
-        <div class="settings-row"><div><b>APP VERSION</b><small>NEXUS.GG 9.0.0 INFINITY</small></div><span>●</span></div>
+        <div class="settings-row"><div><b>APP VERSION</b><small>NEXUS.GG 10.0.0 OMEGA</small></div><span>●</span></div>
         <button class="wide-outline danger-outline" id="resetData">RESET APP DATA</button>
       </section>
     </main>
@@ -195,8 +195,9 @@
     <nav class="bottom-nav" aria-label="Main navigation">
       <button class="nav-item active" data-page="home"><span>⌂</span><small>HOME</small></button>
       <button class="nav-item" data-page="games"><span>▣</span><small>GAMES</small></button>
+      <button class="nav-item" data-page="dominion" id="aiNav"><span>✧</span><small>AI CORE</small></button>
       <button class="nav-item" data-page="squad"><span>⌘</span><small>SQUAD</small></button>
-      <button class="nav-item" data-page="community"><span>◈</span><small>COMMUNITY</small></button><button class="nav-item" data-page="elite"><span>✦</span><small>ELITE</small></button>
+      <button class="nav-item" data-page="community"><span>◈</span><small>NETWORK</small></button>
       <button class="nav-item" data-page="profile"><span>◉</span><small>PROFILE</small></button>
     </nav>
   </div>

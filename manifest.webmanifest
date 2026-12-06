@@ -1,13 +1,13 @@
 {
-  "name": "NEXUS.GG ELITE Gaming Command Center",
-  "short_name": "NEXUS.GG ELITE",
-  "description": "NEXUS.GG ELITE — your gaming command center.",
+  "name": "NEXUS.GG OMEGA Gaming Command Center",
+  "short_name": "NEXUS.GG OMEGA",
+  "description": "NEXUS.GG OMEGA — your gaming command center.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#08090e",
-  "theme_color": "#08090e",
+  "background_color": "#07080c",
+  "theme_color": "#07080c",
   "icons": [
     {
       "src": "icons/icon-192.png",
