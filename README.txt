@@ -1,6 +1,6 @@
-NEXUS.GG V8 — DOMINION
+NEXUS.GG V9 — INFINITY
 
-V8 adds a Dominion Center with local Live Operations diagnostics, cross-section search of saved app content, a demo cosmetic marketplace with free local unlocks, a player-card Creator Studio, a Voice Lounge interface preview, dashboard section controls, and a local moderation-report notebook. Existing V7 Ascension and V6 Elite features are retained.
+V9 adds a Dominion Center with local Live Operations diagnostics, cross-section search of saved app content, a demo cosmetic marketplace with free local unlocks, a player-card Creator Studio, a Voice Lounge interface preview, dashboard section controls, and a local moderation-report notebook. Existing V7 Ascension and V6 Elite features are retained.
 
 IMPORTANT LIMITATIONS
 This remains a GitHub Pages PWA using browser-local storage. Search only indexes information saved in this browser. Marketplace claims are free demo cosmetics and do not represent purchases or online inventory. Creator cards are saved locally. Voice Lounge is a visual preview only and does not access the microphone or provide live voice. Tournament tools remain local bracket tracking. Moderation reports are saved on this device and are not sent to anyone. There is no global player directory, backend, account sync, or live game integration. Never enter passwords, addresses, phone numbers, or other private information.
@@ -14,4 +14,6 @@ DEPLOY ON GITHUB PAGES (IPHONE)
 6. Close and reopen the NEXUS.GG Home Screen app. If the old version remains, open the site in Safari and refresh.
 
 DATA MIGRATION
-V8 reads existing V7, V6, V5, V4, V3, V2, and V1 local data on first launch and saves it under the V8 storage key. Keep your V7 backup until you confirm the app is working and your data is present.
+V9 reads existing V7, V6, V5, V4, V3, V2, and V1 local data on first launch and saves it under the V9 storage key. Keep your V7 backup until you confirm the app is working and your data is present.
+
+V9 INFINITY adds local player analytics, squad mission tracking, saved gaming topics, progression milestones, upcoming event summary, and a rule-based on-device gameplan helper. News topics are saved locally; live news and external AI services are not connected.
