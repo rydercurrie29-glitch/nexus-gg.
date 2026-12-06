@@ -79,7 +79,6 @@ async function writeCloud(current) {
     headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
     body: JSON.stringify(payload)
   });
-  localStorage.setItem(LOCAL_UPDATED_KEY, String(Date.now()));
   lastSyncAt = Date.now();
   status('CLOUD SAVED · JUST NOW', 'success');
 }
@@ -115,7 +114,7 @@ async function restoreOrUpload() {
     if (!current?.access_token || !current?.user?.id) { status('SIGN IN TO ENABLE CLOUD SAVES'); return; }
     const rows = await request(`cloud_saves?user_id=eq.${encodeURIComponent(current.user.id)}&save_key=eq.${SAVE_KEY}&select=save_data,updated_at&limit=1`, current);
     const cloudRow = Array.isArray(rows) ? rows[0] : null;
-    if (!cloudRow?.save_data || typeof cloudRow.save_data !== 'object') {
+    if (!cloudRow?.save_data || typeof cloudRow.save_data !== 'object' || Array.isArray(cloudRow.save_data)) {
       status('FIRST CLOUD SAVE PENDING');
       await writeCloud(current);
       return;
