@@ -1,4 +1,4 @@
-NEXUS.GG — V3 iPhone PWA
+NEXUS.GG — V4 iPhone PWA
 ================================
 
 WHAT THIS IS
@@ -8,13 +8,13 @@ It is not a native App Store app. It does not connect to Xbox, PlayStation, Epic
 FILES
 - index.html: app layout
 - styles.css: black/neon-red design
-- app.js: navigation, library, favorites, quests, local social features, profile, local storage
+- app.js: navigation, library, favorites, quests, local social features, profile, V4 Command Center widgets, local storage
 - manifest.webmanifest: install metadata
 - sw.js: offline app-shell caching
 - icons/: app icons
 
 IMPORTANT
-The app saves its data in this browser on this device. Clearing Safari website data can remove saved app data. V3 adds local friend contacts, an on-device chat board, profile bio, XP levels, local leaderboard, and an in-app activity/notification center. These features do not sync to other players or devices.
+The app saves its data in this browser on this device. Clearing Safari website data can remove saved app data. V3 adds local friend contacts, an on-device chat board, profile bio, XP levels, local leaderboard, and an in-app activity/notification center. V4 adds customizable Home Screen widgets, quick navigation, a local activity feed, daily challenge XP, and an XP command panel. These features do not sync to other players or devices.
 The Google Fonts import is optional; the app uses system fonts as fallbacks.
 
 NO-COMPUTER SETUP (iPhone)

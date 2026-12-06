@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="styles.css">
-  <title>NEXUS.GG — Gaming Command Center</title>
+  <title>NEXUS.GG — Command Center V4</title>
 </head>
 <body>
   <div class="app-shell">
@@ -44,6 +44,36 @@
           <article class="stat-card"><span class="stat-icon">★</span><strong id="favoriteCount">0</strong><small>FAVORITES</small></article>
           <article class="stat-card"><span class="stat-icon">⚡</span><strong id="questCount">0</strong><small>QUESTS DONE</small></article>
         </div>
+
+
+        <section class="v4-command" aria-label="V4 command center">
+          <div class="section-heading"><div><div class="eyebrow">COMMAND CENTER · V4</div><h2>YOUR MISSION CONTROL</h2></div><span class="live-pill">LIVE UI</span></div>
+          <div class="v4-shortcuts">
+            <button class="shortcut-card" data-go="games"><span>▣</span><b>GAME LIBRARY</b><small>Manage games</small></button>
+            <button class="shortcut-card" data-go="squad"><span>⌘</span><b>SQUAD HQ</b><small>Friends & chat</small></button>
+            <button class="shortcut-card" data-go="quests"><span>⚡</span><b>CHALLENGES</b><small>Earn XP</small></button>
+            <button class="shortcut-card" id="v4Notifications"><span>♢</span><b>ALERTS</b><small>Open notifications</small></button>
+          </div>
+          <div class="v4-widget-controls">
+            <span class="eyebrow">CUSTOMIZE WIDGETS</span>
+            <label><input type="checkbox" data-widget-toggle="xp" checked> XP OVERVIEW</label>
+            <label><input type="checkbox" data-widget-toggle="daily" checked> DAILY CHALLENGES</label>
+            <label><input type="checkbox" data-widget-toggle="activity" checked> ACTIVITY FEED</label>
+          </div>
+          <article class="v4-panel" id="v4XpWidget">
+            <div class="v4-panel-head"><div><div class="eyebrow">PLAYER PROGRESSION</div><h3>XP COMMAND</h3></div><span class="xp" id="v4LevelLabel">LEVEL 1</span></div>
+            <div class="v4-xp-row"><strong id="v4TotalXP">0 XP</strong><span id="v4NextXP">250 XP TO NEXT LEVEL</span></div>
+            <div class="progress-track"><div id="v4XPBar"></div></div>
+          </article>
+          <article class="v4-panel" id="v4DailyWidget">
+            <div class="v4-panel-head"><div><div class="eyebrow">TODAY'S OBJECTIVES</div><h3>DAILY CHALLENGES</h3></div><span class="live-pill">LOCAL</span></div>
+            <div id="v4DailyChallenges" class="v4-challenges"></div>
+          </article>
+          <article class="v4-panel" id="v4ActivityWidget">
+            <div class="v4-panel-head"><div><div class="eyebrow">RECENT EVENTS</div><h3>ACTIVITY FEED</h3></div><span class="live-pill">ON DEVICE</span></div>
+            <div id="v4ActivityFeed" class="v4-activity"></div>
+          </article>
+        </section>
 
         <div class="section-heading"><div><div class="eyebrow">YOUR COLLECTION</div><h2>RECENT GAMES</h2></div><button class="text-btn" data-go="games">VIEW ALL →</button></div>
         <div id="recentGames" class="game-list"></div>
@@ -84,7 +114,7 @@
         <div class="page-title"><div class="eyebrow">PLAYER IDENTITY</div><h1>YOUR <span class="accent">PROFILE</span></h1></div>
         <div class="profile-card"><div class="avatar" id="profileAvatar">N</div><div class="profile-name" id="profileNameDisplay">PLAYER 001</div><div class="profile-rank" id="profileLevel">LEVEL 1 · NEXUS MEMBER</div><p class="profile-bio-display" id="profileBioDisplay">Your gaming story starts here.</p><div class="profile-xp"><div><b id="profileXP">0 XP</b><small> NEXT LEVEL</small></div><div class="progress-track"><div id="profileXPBar"></div></div></div><div class="profile-stats"><div><b id="profileGames">0</b><small>GAMES</small></div><div><b id="profileFavs">0</b><small>FAVORITES</small></div><div><b id="profileQuests">0</b><small>QUESTS</small></div></div></div>
         <div class="form-card"><label for="playerName">GAMER TAG</label><input id="playerName" maxlength="20" placeholder="Enter your gamer tag"><label for="profileBio">BIO</label><textarea id="profileBio" rows="2" maxlength="100" placeholder="What do you play?"></textarea><button class="primary-btn full" id="saveProfile">SAVE PROFILE</button></div>
-        <div class="settings-row"><div><b>APP VERSION</b><small>NEXUS.GG 3.0.0</small></div><span>●</span></div>
+        <div class="settings-row"><div><b>APP VERSION</b><small>NEXUS.GG 4.0.0</small></div><span>●</span></div>
         <button class="wide-outline danger-outline" id="resetData">RESET APP DATA</button>
       </section>
     </main>

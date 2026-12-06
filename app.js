@@ -1,4 +1,4 @@
-const KEY = "nexusGG.v3";
+const KEY = "nexusGG.v4";
 const defaultState = {
   games: [
     {id:1,name:"Grand Theft Auto V",platform:"PlayStation",favorite:false},
@@ -17,7 +17,12 @@ const defaultState = {
   messages: [],
   notifications: [],
   profileBio: "",
-  playerName: "PLAYER 001"
+  playerName: "PLAYER 001",
+  bonusXP: 0,
+  dailyDone: [],
+  dailyDate: "",
+  widgetPrefs: {xp:true,daily:true,activity:true},
+  activity: []
 };
 let state = loadState();
 let activeFilter = "All";
@@ -26,14 +31,34 @@ const $$ = s => [...document.querySelectorAll(s)];
 function loadState(){
   try {
     const saved=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("nexusGG.v2")||localStorage.getItem("nexusGG.v1")||"{}");
-    return {...structuredClone(defaultState),...saved,notifications:Array.isArray(saved.notifications)?saved.notifications:[],profileBio:saved.profileBio||""};
+    return {...structuredClone(defaultState),...saved,
+      notifications:Array.isArray(saved.notifications)?saved.notifications:[],
+      profileBio:saved.profileBio||"",
+      dailyDone:Array.isArray(saved.dailyDone)?saved.dailyDone:[],
+      widgetPrefs:{...defaultState.widgetPrefs,...(saved.widgetPrefs||{})},
+      activity:Array.isArray(saved.activity)?saved.activity:[],
+      bonusXP:Number(saved.bonusXP)||0
+    };
   } catch { return structuredClone(defaultState); }
 }
 function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
 function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2100)}
-function addNotification(title,detail){state.notifications.unshift({title,detail,at:Date.now()});state.notifications=state.notifications.slice(0,30)}
-function getXP(){return state.quests.filter(q=>q.done).reduce((sum,q)=>sum+Number(q.xp||0),0)}
+function addNotification(title,detail){
+  const item={title,detail,at:Date.now()};
+  state.notifications.unshift(item);state.notifications=state.notifications.slice(0,30);
+  state.activity.unshift(item);state.activity=state.activity.slice(0,20);
+}
+function ensureDailyDate(){
+  const today=new Date().toLocaleDateString("en-CA");
+  if(state.dailyDate!==today){state.dailyDate=today;state.dailyDone=[];}
+}
+const dailyTasks=[
+  {id:"library",title:"Visit your game library",detail:"Open your collection and pick your next game."},
+  {id:"quest",title:"Complete a player quest",detail:"Finish one objective in the Quests tab."},
+  {id:"squad",title:"Check in with your squad",detail:"Visit Squad HQ and review your local squad board."}
+];
+function getXP(){return state.quests.filter(q=>q.done).reduce((sum,q)=>sum+Number(q.xp||0),0)+(Number(state.bonusXP)||0)}
 function go(page){
   $$(".page").forEach(p=>p.classList.toggle("active",p.id===page+"Page"));
   $$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
@@ -77,21 +102,54 @@ function render(){
   $("#profileLevel").textContent=`LEVEL ${level} · ${level>=10?"ELITE MEMBER":level>=5?"VETERAN MEMBER":"NEXUS MEMBER"}`;
   $("#profileXP").textContent=`${intoLevel} / 250 XP`;
   $("#profileXPBar").style.width=(intoLevel/250*100)+"%";
-  renderGames();renderQuests();renderSquads();renderFriends();renderMessages();renderLeaderboard();renderNotifications();
+  renderGames();renderQuests();renderSquads();renderFriends();renderMessages();renderLeaderboard();renderNotifications();renderV4();
 }
 $("#gameSearch").addEventListener("input",renderGames);
 $("#gameFilters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;$$(".filter").forEach(x=>x.classList.toggle("active",x===b));renderGames()});
 $("#addGameOpen").addEventListener("click",()=>$("#addGameDialog").showModal());
 $("#addGameForm").addEventListener("submit",e=>e.preventDefault());
-$("#saveGame").addEventListener("click",e=>{e.preventDefault();const name=$("#newGameName").value.trim();if(!name)return;if(state.games.some(g=>g.name.toLowerCase()===name.toLowerCase())){toast("That game is already in your library");return}state.games.push({id:Date.now(),name,platform:$("#newGamePlatform").value,favorite:false});$("#newGameName").value="";$("#addGameDialog").close();save();toast("Game added to your library")});
-$("#addFriend").addEventListener("click",()=>{const name=$("#friendName").value.trim();if(!name){toast("Enter a gamer tag first");return}if(state.friends.some(f=>f.name.toLowerCase()===name.toLowerCase())){toast("That friend is already added");return}state.friends.push({name,platform:$("#friendPlatform").value});$("#friendName").value="";save();toast("Friend added")});
+$("#saveGame").addEventListener("click",e=>{e.preventDefault();const name=$("#newGameName").value.trim();if(!name)return;if(state.games.some(g=>g.name.toLowerCase()===name.toLowerCase())){toast("That game is already in your library");return}state.games.push({id:Date.now(),name,platform:$("#newGamePlatform").value,favorite:false});addNotification("Game added",`${name} was added to your library`);$("#newGameName").value="";$("#addGameDialog").close();save();toast("Game added to your library")});
+$("#addFriend").addEventListener("click",()=>{const name=$("#friendName").value.trim();if(!name){toast("Enter a gamer tag first");return}if(state.friends.some(f=>f.name.toLowerCase()===name.toLowerCase())){toast("That friend is already added");return}state.friends.push({name,platform:$("#friendPlatform").value});addNotification("Friend added",`${name} was added to your local friends list`);$("#friendName").value="";save();toast("Friend added")});
 $("#sendMessage").addEventListener("click",()=>{const text=$("#chatMessage").value.trim();if(!text){toast("Write a message first");return}state.messages.push({name:state.playerName,text,at:Date.now()});if(state.messages.length>50)state.messages=state.messages.slice(-50);$("#chatMessage").value="";save();toast("Squad note posted")});
 $("#createSquad").addEventListener("click",()=>{const game=$("#squadGame").value.trim();if(!game){toast("Enter a game first");return}state.squads.unshift({game,note:$("#squadNote").value.trim()});$("#squadGame").value="";$("#squadNote").value="";state.quests.find(q=>q.id===4).done=true;save();toast("Squad card created")});
-$("#saveProfile").addEventListener("click",()=>{state.playerName=$("#playerName").value.trim().slice(0,20)||"PLAYER 001";save();toast("Profile saved")});
+$("#saveProfile").addEventListener("click",()=>{state.playerName=$("#playerName").value.trim().slice(0,20)||"PLAYER 001";addNotification("Profile updated","Your gamer profile was saved");save();toast("Profile saved")});
 $("#resetData").addEventListener("click",()=>{if(confirm("Reset all NEXUS.GG data on this device? This cannot be undone.")){state=structuredClone(defaultState);save();toast("App data reset")}});
 $("#connectionDot").style.background=navigator.onLine?"var(--green)":"#e5a33b";
 window.addEventListener("online",()=>$("#connectionDot").style.background="var(--green)");
 window.addEventListener("offline",()=>$("#connectionDot").style.background="#e5a33b");
+
+
+function renderV4(){
+  ensureDailyDate();
+  const xp=getXP(), level=Math.floor(xp/250)+1, into=xp%250;
+  $("#v4TotalXP").textContent=`${xp} XP`;
+  $("#v4LevelLabel").textContent=`LEVEL ${level}`;
+  $("#v4NextXP").textContent=`${250-into} XP TO NEXT LEVEL`;
+  $("#v4XPBar").style.width=(into/250*100)+"%";
+  $("#v4DailyChallenges").innerHTML=dailyTasks.map(t=>{
+    const done=state.dailyDone.includes(t.id);
+    return `<div class="v4-challenge ${done?"is-done":""}"><div><b>${escapeHTML(t.title)}</b><small>${escapeHTML(t.detail)}</small></div><button class="v4-claim" data-daily="${t.id}" ${done?"disabled":""}>${done?"DONE":"+50 XP"}</button></div>`;
+  }).join("");
+  $("#v4ActivityFeed").innerHTML=state.activity.slice(0,6).map(a=>`<div class="v4-activity-item"><span class="activity-dot"></span><div><b>${escapeHTML(a.title)}</b><small>${escapeHTML(a.detail)}</small><time>${escapeHTML(new Date(a.at).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}</time></div></div>`).join("")||'<div class="empty-state">Your activity will appear here as you use NEXUS.GG.</div>';
+  $$("[data-widget-toggle]").forEach(input=>{
+    const key=input.dataset.widgetToggle;
+    input.checked=state.widgetPrefs[key]!==false;
+    const ids={xp:"#v4XpWidget",daily:"#v4DailyWidget",activity:"#v4ActivityWidget"};
+    $(ids[key]).hidden=!input.checked;
+  });
+}
+$("#v4DailyChallenges").addEventListener("click",e=>{
+  const button=e.target.closest("[data-daily]");
+  if(!button||state.dailyDone.includes(button.dataset.daily))return;
+  state.dailyDone.push(button.dataset.daily);
+  state.bonusXP=(Number(state.bonusXP)||0)+50;
+  addNotification("Daily challenge completed",`${dailyTasks.find(t=>t.id===button.dataset.daily).title} · +50 XP`);
+  save();toast("Daily challenge complete · +50 XP");
+});
+$$("[data-widget-toggle]").forEach(input=>input.addEventListener("change",()=>{
+  state.widgetPrefs[input.dataset.widgetToggle]=input.checked;save();
+}));
+$("#v4Notifications").addEventListener("click",()=>$("#notificationsDialog").showModal());
 
 function renderFriends(){
   const host=$("#friendList");
