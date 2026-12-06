@@ -1,0 +1,45 @@
+NEXUS.GG — iPhone PWA starter
+================================
+
+WHAT THIS IS
+A mobile-first installable web app. It runs in Safari and can be added to the iPhone Home Screen.
+It is not a native App Store app. It does not connect to Xbox, PlayStation, Epic, Steam, or other game accounts.
+
+FILES
+- index.html: app layout
+- styles.css: black/neon-red design
+- app.js: navigation, library, favorites, quests, profile, local storage
+- manifest.webmanifest: install metadata
+- sw.js: offline app-shell caching
+- icons/: app icons
+
+IMPORTANT
+The app saves its data in this browser on this device. Clearing Safari website data can remove saved app data.
+The Google Fonts import is optional; the app uses system fonts as fallbacks.
+
+NO-COMPUTER SETUP (iPhone)
+1. Download the ZIP and extract it in the iPhone Files app.
+2. Create a GitHub account or sign in at https://github.com/.
+3. In Safari, open https://github.com/new and create a PUBLIC repository named nexus-gg.
+4. Open the new repository, choose Add file > Upload files.
+5. Upload the contents of the extracted nexus_gg folder (the files and icons folder; do not upload the ZIP itself).
+6. Commit the files to the main branch.
+7. In the repository, open Settings > Pages.
+8. Under Build and deployment, choose Deploy from a branch.
+9. Select branch main and folder /(root), then Save.
+10. Wait for GitHub Pages to publish. Your site URL will look like:
+    https://YOUR-USERNAME.github.io/nexus-gg/
+11. Open that URL in Safari on your iPhone.
+12. Tap Share > Add to Home Screen. If offered, enable Open as Web App, then tap Add.
+
+UPDATING
+Upload changed files to the same repository and commit them. Refresh the website. If an old version remains, close and reopen the Home Screen app.
+
+PRIVACY
+Game library, profile, favorites, quests, and squad cards are stored locally in browser storage.
+Do not enter passwords, account tokens, or private information. Squad cards are local and are not sent to other players.
+
+TROUBLESHOOTING
+- If Add to Home Screen is missing, use Safari (not an in-app browser) and make sure the site is HTTPS.
+- If the page looks old after an update, close the app and reopen it. Service worker caching may take a moment to update.
+- The app shell is cached for offline use after the first successful online visit. External fonts may not load offline.

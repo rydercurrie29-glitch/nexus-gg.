@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08090e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NEXUS.GG">
+  <meta name="description" content="Your personal gaming command center.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>NEXUS.GG — Gaming Command Center</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="NEXUS.GG home"><span class="brand-mark">N</span><span>NEXUS<span class="accent">.GG</span></span></a>
+      <div class="top-actions">
+        <span class="online-dot" id="connectionDot"></span>
+        <button class="icon-btn" id="profileShortcut" aria-label="Open profile">◉</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="page active" id="homePage">
+        <div class="hero">
+          <div class="eyebrow">YOUR GAMING UNIVERSE</div>
+          <h1>LEVEL UP<br><span class="accent">YOUR GAME.</span></h1>
+          <p>Your games. Your squad. Your next victory.</p>
+          <button class="primary-btn" data-go="games">OPEN GAME LIBRARY <span>↗</span></button>
+          <div class="hero-grid">
+            <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+            <div class="hero-core">N<span>GG</span></div>
+            <div class="hero-tag">PLAY<br>WITHOUT<br>LIMITS</div>
+          </div>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">OVERVIEW</div><h2>PLAYER DASHBOARD</h2></div><span class="live-pill"><i></i> READY</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">▣</span><strong id="gameCount">0</strong><small>GAMES</small></article>
+          <article class="stat-card"><span class="stat-icon">★</span><strong id="favoriteCount">0</strong><small>FAVORITES</small></article>
+          <article class="stat-card"><span class="stat-icon">⚡</span><strong id="questCount">0</strong><small>QUESTS DONE</small></article>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">YOUR COLLECTION</div><h2>RECENT GAMES</h2></div><button class="text-btn" data-go="games">VIEW ALL →</button></div>
+        <div id="recentGames" class="game-list"></div>
+        <div class="tip-card"><span>◈</span><div><b>YOUR NEXT MOVE</b><p>Add your favorite games and build your personal gaming hub.</p></div></div>
+      </section>
+
+      <section class="page" id="gamesPage">
+        <div class="page-title"><div class="eyebrow">YOUR COLLECTION</div><h1>GAME <span class="accent">LIBRARY</span></h1><p>Keep your gaming world organized.</p></div>
+        <label class="search-box"><span>⌕</span><input id="gameSearch" type="search" placeholder="Search your games…"></label>
+        <div class="filter-row" id="gameFilters">
+          <button class="filter active" data-filter="All">ALL</button><button class="filter" data-filter="PC">PC</button><button class="filter" data-filter="PlayStation">PLAYSTATION</button><button class="filter" data-filter="Xbox">XBOX</button><button class="filter" data-filter="Mobile">MOBILE</button>
+        </div>
+        <div id="gameList" class="game-list"></div>
+        <button class="wide-outline" id="addGameOpen">＋ ADD A GAME</button>
+      </section>
+
+      <section class="page" id="squadPage">
+        <div class="page-title"><div class="eyebrow">TEAM UP</div><h1>FIND YOUR <span class="accent">SQUAD</span></h1><p>Make a plan, find your people, and play.</p></div>
+        <div class="feature-panel squad-panel"><div class="feature-symbol">⌘</div><div class="eyebrow">SQUAD HQ</div><h2>BETTER TOGETHER.</h2><p>Create a local squad card to share with friends. NEXUS.GG does not send messages or match you with strangers yet.</p></div>
+        <div class="form-card"><label for="squadGame">GAME</label><input id="squadGame" placeholder="e.g. Fortnite"><label for="squadNote">WHAT ARE YOU LOOKING FOR?</label><textarea id="squadNote" rows="3" placeholder="Chill games, ranked grind, build team…"></textarea><button class="primary-btn full" id="createSquad">CREATE SQUAD CARD</button></div>
+        <div id="squadCards" class="stack"></div>
+      </section>
+
+      <section class="page" id="questsPage">
+        <div class="page-title"><div class="eyebrow">DAILY OBJECTIVES</div><h1>PLAYER <span class="accent">QUESTS</span></h1><p>Small goals. Big gamer energy.</p></div>
+        <div class="quest-progress"><div class="progress-top"><b>YOUR PROGRESS</b><span id="questProgressText">0 / 4</span></div><div class="progress-track"><div id="questProgressBar"></div></div></div>
+        <div id="questList" class="stack"></div>
+        <p class="fine-print">XP and quest completion are for fun inside this app. They are not connected to game accounts.</p>
+      </section>
+
+      <section class="page" id="profilePage">
+        <div class="page-title"><div class="eyebrow">PLAYER IDENTITY</div><h1>YOUR <span class="accent">PROFILE</span></h1></div>
+        <div class="profile-card"><div class="avatar">N</div><div class="profile-name" id="profileNameDisplay">PLAYER 001</div><div class="profile-rank">NEXUS MEMBER</div><div class="profile-stats"><div><b id="profileGames">0</b><small>GAMES</small></div><div><b id="profileFavs">0</b><small>FAVORITES</small></div><div><b id="profileQuests">0</b><small>QUESTS</small></div></div></div>
+        <div class="form-card"><label for="playerName">GAMER TAG</label><input id="playerName" maxlength="20" placeholder="Enter your gamer tag"><button class="primary-btn full" id="saveProfile">SAVE PROFILE</button></div>
+        <div class="settings-row"><div><b>APP VERSION</b><small>NEXUS.GG 1.0.0</small></div><span>●</span></div>
+        <button class="wide-outline danger-outline" id="resetData">RESET APP DATA</button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-page="home"><span>⌂</span><small>HOME</small></button>
+      <button class="nav-item" data-page="games"><span>▣</span><small>GAMES</small></button>
+      <button class="nav-item" data-page="squad"><span>⌘</span><small>SQUAD</small></button>
+      <button class="nav-item" data-page="quests"><span>♜</span><small>QUESTS</small></button>
+      <button class="nav-item" data-page="profile"><span>◉</span><small>PROFILE</small></button>
+    </nav>
+  </div>
+
+  <dialog id="addGameDialog" class="modal">
+    <form method="dialog" id="addGameForm">
+      <div class="modal-head"><div><div class="eyebrow">EXPAND YOUR COLLECTION</div><h2>ADD A GAME</h2></div><button class="close-btn" value="cancel" aria-label="Close">×</button></div>
+      <label for="newGameName">GAME TITLE</label><input id="newGameName" required maxlength="40" placeholder="Game name">
+      <label for="newGamePlatform">PLATFORM</label><select id="newGamePlatform"><option>PC</option><option>PlayStation</option><option>Xbox</option><option>Mobile</option><option>Other</option></select>
+      <button class="primary-btn full" id="saveGame" value="default">ADD TO LIBRARY</button>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

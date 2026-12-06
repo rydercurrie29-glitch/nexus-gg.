@@ -1,0 +1,76 @@
+const KEY = "nexusGG.v1";
+const defaultState = {
+  games: [
+    {id:1,name:"Grand Theft Auto V",platform:"PlayStation",favorite:false},
+    {id:2,name:"Fortnite",platform:"PlayStation",favorite:true},
+    {id:3,name:"Call of Duty",platform:"Xbox",favorite:false},
+    {id:4,name:"Minecraft",platform:"Mobile",favorite:false}
+  ],
+  quests: [
+    {id:1,title:"Play a game you enjoy",detail:"Make time for a fun session.",xp:100,done:false},
+    {id:2,title:"Add a game to your library",detail:"Grow your collection.",xp:150,done:false},
+    {id:3,title:"Favorite a game",detail:"Pick a game you want close by.",xp:100,done:false},
+    {id:4,title:"Create a squad card",detail:"Write down your next multiplayer plan.",xp:200,done:false}
+  ],
+  squads: [],
+  playerName: "PLAYER 001"
+};
+let state = loadState();
+let activeFilter = "All";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+function loadState(){try{return {...structuredClone(defaultState),...JSON.parse(localStorage.getItem(KEY)||"{}")}}catch{return structuredClone(defaultState)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2100)}
+function go(page){
+  $$(".page").forEach(p=>p.classList.toggle("active",p.id===page+"Page"));
+  $$(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$$("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+$$("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+$("#profileShortcut").addEventListener("click",()=>go("profile"));
+function renderGames(){
+  const q=$("#gameSearch").value.toLowerCase();
+  const filtered=state.games.filter(g=>(activeFilter==="All"||g.platform===activeFilter)&&g.name.toLowerCase().includes(q));
+  const html=filtered.map(g=>`<article class="game-row"><div class="game-art">${escapeHTML(g.name.slice(0,1).toUpperCase())}</div><div class="game-info"><b>${escapeHTML(g.name)}</b><small>${escapeHTML(g.platform)}</small></div><button class="star-btn ${g.favorite?"selected":""}" data-fav="${g.id}" aria-label="Toggle favorite">${g.favorite?"★":"☆"}</button></article>`).join("");
+  $("#gameList").innerHTML=html||'<div class="empty-state">No games found. Add one to your library.</div>';
+  $("#recentGames").innerHTML=state.games.slice(-3).reverse().map(g=>`<article class="game-row"><div class="game-art">${escapeHTML(g.name.slice(0,1).toUpperCase())}</div><div class="game-info"><b>${escapeHTML(g.name)}</b><small>${escapeHTML(g.platform)}</small></div><span class="accent">${g.favorite?"★":"•"}</span></article>`).join("")||'<div class="empty-state">Your library is waiting.</div>';
+  $$("[data-fav]").forEach(btn=>btn.addEventListener("click",()=>{const game=state.games.find(g=>g.id===Number(btn.dataset.fav));game.favorite=!game.favorite;save();}));
+}
+function renderQuests(){
+  const done=state.quests.filter(q=>q.done).length;
+  $("#questList").innerHTML=state.quests.map(q=>`<label class="quest-card"><input class="quest-check" type="checkbox" data-quest="${q.id}" ${q.done?"checked":""}><span class="quest-copy"><b>${escapeHTML(q.title)}</b><small>${escapeHTML(q.detail)}</small></span><span class="xp">+${q.xp} XP</span></label>`).join("");
+  $("#questProgressText").textContent=`${done} / ${state.quests.length}`;
+  $("#questProgressBar").style.width=(done/state.quests.length*100)+"%";
+  $$("[data-quest]").forEach(input=>input.addEventListener("change",()=>{state.quests.find(q=>q.id===Number(input.dataset.quest)).done=input.checked;save();}));
+}
+function renderSquads(){
+  $("#squadCards").innerHTML=state.squads.map((s,i)=>`<article class="game-row"><div class="game-art">⌘</div><div class="game-info"><b>${escapeHTML(s.game)}</b><small>${escapeHTML(s.note||"Looking for teammates")}</small></div><button class="star-btn" data-copy="${i}" aria-label="Copy squad card">↗</button></article>`).join("")||'<div class="empty-state">No squad cards yet. Create your first one above.</div>';
+  $$("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const s=state.squads[Number(b.dataset.copy)];const text=`NEXUS.GG SQUAD\nGame: ${s.game}\nLooking for: ${s.note}`;try{await navigator.clipboard.writeText(text);toast("Squad card copied")}catch{toast("Clipboard unavailable in this browser")}}));
+}
+function render(){
+  $("#gameCount").textContent=state.games.length;
+  $("#favoriteCount").textContent=state.games.filter(g=>g.favorite).length;
+  $("#questCount").textContent=state.quests.filter(q=>q.done).length;
+  $("#profileGames").textContent=state.games.length;
+  $("#profileFavs").textContent=state.games.filter(g=>g.favorite).length;
+  $("#profileQuests").textContent=state.quests.filter(q=>q.done).length;
+  $("#profileNameDisplay").textContent=state.playerName;
+  $("#playerName").value=state.playerName==="PLAYER 001"?"":state.playerName;
+  renderGames();renderQuests();renderSquads();
+}
+$("#gameSearch").addEventListener("input",renderGames);
+$("#gameFilters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;$$(".filter").forEach(x=>x.classList.toggle("active",x===b));renderGames()});
+$("#addGameOpen").addEventListener("click",()=>$("#addGameDialog").showModal());
+$("#addGameForm").addEventListener("submit",e=>e.preventDefault());
+$("#saveGame").addEventListener("click",e=>{e.preventDefault();const name=$("#newGameName").value.trim();if(!name)return;if(state.games.some(g=>g.name.toLowerCase()===name.toLowerCase())){toast("That game is already in your library");return}state.games.push({id:Date.now(),name,platform:$("#newGamePlatform").value,favorite:false});$("#newGameName").value="";$("#addGameDialog").close();save();toast("Game added to your library")});
+$("#createSquad").addEventListener("click",()=>{const game=$("#squadGame").value.trim();if(!game){toast("Enter a game first");return}state.squads.unshift({game,note:$("#squadNote").value.trim()});$("#squadGame").value="";$("#squadNote").value="";state.quests.find(q=>q.id===4).done=true;save();toast("Squad card created")});
+$("#saveProfile").addEventListener("click",()=>{state.playerName=$("#playerName").value.trim().slice(0,20)||"PLAYER 001";save();toast("Profile saved")});
+$("#resetData").addEventListener("click",()=>{if(confirm("Reset all NEXUS.GG data on this device? This cannot be undone.")){state=structuredClone(defaultState);save();toast("App data reset")}});
+$("#connectionDot").style.background=navigator.onLine?"var(--green)":"#e5a33b";
+window.addEventListener("online",()=>$("#connectionDot").style.background="var(--green)");
+window.addEventListener("offline",()=>$("#connectionDot").style.background="#e5a33b");
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
