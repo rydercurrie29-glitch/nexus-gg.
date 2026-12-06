@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="styles.css">
-  <title>NEXUS.GG — ASCENSION</title>
+  <title>NEXUS.GG — DOMINION</title>
 </head>
 <body>
   <div class="app-shell">
@@ -41,8 +41,8 @@
         <div id="achievementGrid" class="achievement-grid"></div>
         <div class="section-heading"><div><div class="eyebrow">RECENT OPERATIONS</div><h2>ACTIVITY FEED</h2></div><span class="live-pill">ON DEVICE</span></div>
         <div id="activityFeed" class="stack"></div>
-        <div class="section-heading"><div><div class="eyebrow">V7 ASCENSION SYSTEMS</div><h2>QUICK DEPLOY</h2></div></div>
-        <div class="quick-deploy"><button data-go="games"><span>▣</span>GAME LIBRARY</button><button data-go="squad"><span>⌘</span>SQUAD HQ</button><button data-go="quests"><span>⚡</span>CHALLENGES</button><button data-go="elite"><span>✦</span>ELITE CENTER</button><button data-go="community"><span>◈</span>COMMUNITY HUB</button><button data-go="quests"><span>⚡</span>QUESTS</button><button id="homeNotifications"><span>♢</span>ALERTS</button></div>
+        <div class="section-heading"><div><div class="eyebrow">V8 DOMINION SYSTEMS</div><h2>QUICK DEPLOY</h2></div></div>
+        <div class="quick-deploy"><button data-go="games"><span>▣</span>GAME LIBRARY</button><button data-go="squad"><span>⌘</span>SQUAD HQ</button><button data-go="quests"><span>⚡</span>CHALLENGES</button><button data-go="elite"><span>✦</span>ELITE CENTER</button><button data-go="community"><span>◈</span>COMMUNITY HUB</button><button data-go="quests"><span>⚡</span>QUESTS</button><button data-go="dominion"><span>⬡</span>DOMINION</button><button id="homeNotifications"><span>♢</span>ALERTS</button></div>
         <div class="hero">
           <div class="eyebrow">YOUR GAMING UNIVERSE</div>
           <h1>LEVEL UP<br><span class="accent">YOUR GAME.</span></h1>
@@ -148,12 +148,30 @@
         <p class="fine-print">V7 community features are local prototypes. Posts, DMs, events, team cards, and settings do not sync or reach other people. Never share passwords, addresses, phone numbers, or private details.</p>
       </section>
 
+
+      <section class="page" id="dominionPage">
+        <div class="page-title"><div class="eyebrow">NEXUS.GG / V8 DOMINION</div><h1>DOMINION <span class="accent">CENTER</span></h1><p>Your gaming command layer. Configure, create, compete.</p></div>
+        <div class="feature-panel"><div class="feature-symbol">⬡</div><div class="eyebrow">LIVE OPERATIONS</div><h2>SYSTEM STATUS</h2><p>Local app diagnostics and your recent NEXUS activity.</p><div class="dom-status-grid"><div><b id="domNetwork">ONLINE</b><small>NETWORK</small></div><div><b id="domStorage">READY</b><small>LOCAL STORAGE</small></div><div><b id="domGames">0</b><small>GAMES TRACKED</small></div></div></div>
+        <div class="section-heading"><div><div class="eyebrow">NEXUS INDEX</div><h2>GLOBAL SEARCH</h2></div><span class="live-pill">YOUR DATA</span></div>
+        <label class="search-box"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search games, friends, squads, posts…"></label><div id="globalSearchResults" class="stack"><div class="empty-state">Search across your saved NEXUS content.</div></div>
+        <div class="section-heading"><div><div class="eyebrow">COSMETIC ARMORY</div><h2>NEXUS MARKETPLACE</h2></div><span class="live-pill">LOCAL UNLOCKS</span></div>
+        <div class="info-card"><b>Customize your command style</b><p>Claim demo cosmetics at no cost. These are local visual settings, not purchases or online inventory.</p></div><div id="marketplaceItems" class="stack"></div>
+        <div class="section-heading"><div><div class="eyebrow">CREATOR STUDIO</div><h2>PLAYER CARD BUILDER</h2></div></div>
+        <div class="form-card"><label for="creatorCardTitle">CARD TITLE</label><input id="creatorCardTitle" maxlength="32" placeholder="e.g. CLUTCH SPECIALIST"><label for="creatorCardTagline">TAGLINE</label><input id="creatorCardTagline" maxlength="60" placeholder="Your player signature"><label for="creatorCardStyle">CARD STYLE</label><select id="creatorCardStyle"><option value="crimson">CRIMSON GRID</option><option value="ice">CYBER ICE</option><option value="violet">VOID PURPLE</option></select><button class="primary-btn full" id="createPlayerCard">GENERATE PLAYER CARD</button></div><div id="creatorCardList" class="stack"></div>
+        <div class="section-heading"><div><div class="eyebrow">COMPETITIVE OPERATIONS</div><h2>TOURNAMENT HUB</h2></div><button class="text-btn" data-go="elite">OPEN BRACKETS →</button></div><div class="info-card"><b id="domTournamentCount">0 ACTIVE BRACKETS</b><p>Your bracket builder and saved tournament history are in Elite Center.</p></div>
+        <div class="section-heading"><div><div class="eyebrow">SQUAD COMMS</div><h2>VOICE LOUNGE</h2></div><span class="live-pill">UI PREVIEW</span></div>
+        <div class="voice-lounge"><div class="voice-orb">◉</div><b>NEXUS VOICE LOUNGE</b><p>Room interface preview. Live voice chat is not connected.</p><div class="voice-room-row"><span>⌘ SQUAD LOUNGE</span><span class="live-pill">NOT CONNECTED</span></div><button class="wide-outline" id="voicePreview">PREVIEW ROOM STATUS</button></div>
+        <div class="section-heading"><div><div class="eyebrow">YOUR HOME SCREEN</div><h2>DASHBOARD CONTROL</h2></div></div><div class="form-card"><p class="fine-print">Choose which home dashboard sections stay visible on this device.</p><label class="toggle-row"><span><b>FEATURED GAMES</b></span><input type="checkbox" data-widget-toggle="featuredGames" checked></label><label class="toggle-row"><span><b>ACHIEVEMENTS</b></span><input type="checkbox" data-widget-toggle="achievementGrid" checked></label><label class="toggle-row"><span><b>ACTIVITY FEED</b></span><input type="checkbox" data-widget-toggle="activityFeed" checked></label><button class="wide-outline" id="resetDashboard">RESET DASHBOARD LAYOUT</button></div>
+        <div class="section-heading"><div><div class="eyebrow">COMMUNITY CARE</div><h2>ADMIN & MODERATION</h2></div><span class="live-pill">LOCAL TOOL</span></div><div class="form-card"><label for="moderationType">REPORT CATEGORY</label><select id="moderationType"><option>Spam or unwanted content</option><option>Harassment or bullying</option><option>Impersonation</option><option>Other concern</option></select><label for="moderationNote">DETAILS (NO PRIVATE INFO)</label><textarea id="moderationNote" rows="2" maxlength="180" placeholder="Describe the issue in general terms…"></textarea><button class="primary-btn full" id="submitModeration">SAVE LOCAL REPORT</button></div><div id="moderationReports" class="stack"></div>
+        <p class="fine-print">V8 is still a device-based prototype. Search only covers data saved in this browser. Marketplace unlocks are demo cosmetics. Voice chat, global player search, online moderation, real-time tournament services, and cross-device sync require secure backend services and are not active.</p>
+      </section>
+
       <section class="page" id="profilePage">
         <div class="page-title"><div class="eyebrow">PLAYER IDENTITY</div><h1>YOUR <span class="accent">PROFILE</span></h1></div>
         <div class="profile-card"><div class="avatar" id="profileAvatar">N</div><div class="profile-name" id="profileNameDisplay">PLAYER 001</div><div class="profile-rank" id="profileLevel">LEVEL 1 · NEXUS MEMBER</div><p class="profile-bio-display" id="profileBioDisplay">Your gaming story starts here.</p><div class="profile-xp"><div><b id="profileXP">0 XP</b><small> NEXT LEVEL</small></div><div class="progress-track"><div id="profileXPBar"></div></div></div><div class="profile-stats"><div><b id="profileGames">0</b><small>GAMES</small></div><div><b id="profileFavs">0</b><small>FAVORITES</small></div><div><b id="profileQuests">0</b><small>QUESTS</small></div></div></div>
         <div class="form-card"><label for="playerName">GAMER TAG</label><input id="playerName" maxlength="20" placeholder="Enter your gamer tag"><label for="profileBio">BIO</label><textarea id="profileBio" rows="2" maxlength="100" placeholder="What do you play?"></textarea><button class="primary-btn full" id="saveProfile">SAVE PROFILE</button></div>
         <div class="section-heading"><div><div class="eyebrow">PLAYER TROPHIES</div><h2>BADGE COLLECTION</h2></div></div><div id="profileBadges" class="achievement-grid"></div>
-        <div class="settings-row"><div><b>APP VERSION</b><small>NEXUS.GG 7.0.0 ASCENSION</small></div><span>●</span></div>
+        <div class="settings-row"><div><b>APP VERSION</b><small>NEXUS.GG 8.0.0 DOMINION</small></div><span>●</span></div>
         <button class="wide-outline danger-outline" id="resetData">RESET APP DATA</button>
       </section>
     </main>

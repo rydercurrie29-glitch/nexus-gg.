@@ -1,4 +1,4 @@
-const KEY = "nexusGG.v7";
+const KEY = "nexusGG.v8";
 const defaultState = {
   games: [
     {id:1,name:"Grand Theft Auto V",platform:"PlayStation",favorite:false},
@@ -23,6 +23,7 @@ const defaultState = {
   tournaments: [],
   theme: "red",
   pulse: [], dms: [], teams: [], events: [], highlights: [], blocked: [],
+  cosmetics: [], creatorCards: [], moderationReports: [], dashboardWidgets: {featuredGames:true,achievementGrid:true,activityFeed:true},
   bannerStyle: "crimson", profileTitle: "", privacy: {privateProfile:true,friendsOnly:true}, reputation: 0
 };
 let state = loadState();
@@ -39,11 +40,11 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 function loadState(){
   try {
-    const saved=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("nexusGG.v5")||localStorage.getItem("nexusGG.v4")||localStorage.getItem("nexusGG.v3")||localStorage.getItem("nexusGG.v2")||localStorage.getItem("nexusGG.v1")||"{}");
-    return {...structuredClone(defaultState),...saved,notifications:Array.isArray(saved.notifications)?saved.notifications:[],profileBio:saved.profileBio||"",eliteIdentity:{...defaultState.eliteIdentity,...(saved.eliteIdentity||{})},gameStats:Array.isArray(saved.gameStats)?saved.gameStats:[],tournaments:Array.isArray(saved.tournaments)?saved.tournaments:[],theme:saved.theme||"red",pulse:Array.isArray(saved.pulse)?saved.pulse:[],dms:Array.isArray(saved.dms)?saved.dms:[],teams:Array.isArray(saved.teams)?saved.teams:[],events:Array.isArray(saved.events)?saved.events:[],highlights:Array.isArray(saved.highlights)?saved.highlights:[],blocked:Array.isArray(saved.blocked)?saved.blocked:[],privacy:{...defaultState.privacy,...(saved.privacy||{})},bannerStyle:saved.bannerStyle||"crimson",profileTitle:saved.profileTitle||"",reputation:Number(saved.reputation)||0};
+    const saved=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("nexusGG.v7")||localStorage.getItem("nexusGG.v6")||localStorage.getItem("nexusGG.v5")||localStorage.getItem("nexusGG.v4")||localStorage.getItem("nexusGG.v3")||localStorage.getItem("nexusGG.v2")||localStorage.getItem("nexusGG.v1")||"{}");
+    return {...structuredClone(defaultState),...saved,notifications:Array.isArray(saved.notifications)?saved.notifications:[],profileBio:saved.profileBio||"",eliteIdentity:{...defaultState.eliteIdentity,...(saved.eliteIdentity||{})},gameStats:Array.isArray(saved.gameStats)?saved.gameStats:[],tournaments:Array.isArray(saved.tournaments)?saved.tournaments:[],theme:saved.theme||"red",pulse:Array.isArray(saved.pulse)?saved.pulse:[],dms:Array.isArray(saved.dms)?saved.dms:[],teams:Array.isArray(saved.teams)?saved.teams:[],events:Array.isArray(saved.events)?saved.events:[],highlights:Array.isArray(saved.highlights)?saved.highlights:[],blocked:Array.isArray(saved.blocked)?saved.blocked:[],cosmetics:Array.isArray(saved.cosmetics)?saved.cosmetics:[],creatorCards:Array.isArray(saved.creatorCards)?saved.creatorCards:[],moderationReports:Array.isArray(saved.moderationReports)?saved.moderationReports:[],dashboardWidgets:{featuredGames:true,achievementGrid:true,activityFeed:true,...(saved.dashboardWidgets||{})},privacy:{...defaultState.privacy,...(saved.privacy||{})},bannerStyle:saved.bannerStyle||"crimson",profileTitle:saved.profileTitle||"",reputation:Number(saved.reputation)||0};
   } catch { return structuredClone(defaultState); }
 }
-function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render();renderDominion()}
 function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2100)}
 function addNotification(title,detail){state.notifications.unshift({title,detail,at:Date.now()});state.notifications=state.notifications.slice(0,30)}
@@ -216,6 +217,29 @@ $("#privateProfile").addEventListener("change",e=>{state.privacy.privateProfile=
 $("#friendsOnly").addEventListener("change",e=>{state.privacy.friendsOnly=e.target.checked;save();toast("Message preference saved")});
 $("#blockTag").addEventListener("click",()=>{const tag=$("#blockedTag").value.trim();if(!tag)return;if((state.blocked||[]).some(x=>x.toLowerCase()===tag.toLowerCase())){toast("Tag is already blocked");return}state.blocked.unshift(tag);$("#blockedTag").value="";save();toast("Tag added to local block list")});
 $("#communityPage").addEventListener("click",e=>{const b=e.target.closest("[data-delete-pulse],[data-delete-dm],[data-delete-event],[data-delete-highlight],[data-unblock],[data-discover]");if(!b)return;for(const [attr,key,msg] of [["data-delete-pulse","pulse","Post removed"],["data-delete-dm","dms","Message deleted"],["data-delete-event","events","Event cancelled"],["data-delete-highlight","highlights","Highlight removed"],["data-unblock","blocked","Tag unblocked"]])if(b.hasAttribute(attr)){state[key].splice(Number(b.getAttribute(attr)),1);save();toast(msg);return}if(b.hasAttribute("data-discover")){const name=b.dataset.discover;if(state.games.some(g=>g.name.toLowerCase()===name.toLowerCase())){toast("Already in your library");return}state.games.push({id:Date.now(),name,platform:"Other",favorite:false});addActivity("Game discovered",`${name} added to your library`);save();toast("Added to game library")}});
+
+function renderDominion(){
+  const net=navigator.onLine;const n=document.getElementById("domNetwork");if(n)n.textContent=net?"ONLINE":"OFFLINE";
+  const st=document.getElementById("domStorage");if(st)st.textContent="READY";
+  const gc=document.getElementById("domGames");if(gc)gc.textContent=state.games.length;
+  const tc=document.getElementById("domTournamentCount");if(tc)tc.textContent=`${(state.tournaments||[]).length} SAVED BRACKETS`;
+  const items=[{id:"crimson",name:"Crimson Operator Frame",desc:"A sharp red profile-card frame."},{id:"ice",name:"Cryo Neon Theme",desc:"Cool blue visual treatment."},{id:"violet",name:"Void Profile Frame",desc:"Purple creator-card styling."}];
+  const host=document.getElementById("marketplaceItems");if(host)host.innerHTML=items.map(x=>`<div class="market-item"><div class="market-swatch ${x.id}"></div><div class="market-copy"><b>${x.name}</b><small>${x.desc}</small></div><button class="text-btn" data-claim-cosmetic="${x.id}">${(state.cosmetics||[]).includes(x.id)?"CLAIMED":"CLAIM FREE"}</button></div>`).join("");
+  const cards=document.getElementById("creatorCardList");if(cards)cards.innerHTML=(state.creatorCards||[]).map((c,i)=>`<article class="creator-card ${c.style}"><div class="eyebrow">NEXUS PLAYER CARD · ${escapeHTML(state.playerName||"PLAYER 001")}</div><h3>${escapeHTML(c.title)}</h3><p>${escapeHTML(c.tagline||"PLAYER SIGNATURE")}</p><button class="text-btn" data-delete-creator="${i}">REMOVE CARD</button></article>`).join("")||'<div class="empty-state">Your generated player cards will appear here.</div>';
+  const reports=document.getElementById("moderationReports");if(reports)reports.innerHTML=(state.moderationReports||[]).map(r=>`<div class="report-item"><b>${escapeHTML(r.type)}</b><small>${escapeHTML(r.note||"No details added")} · SAVED LOCALLY</small></div>`).join("")||'<div class="empty-state">No local reports saved.</div>';
+  for(const [id,visible] of Object.entries(state.dashboardWidgets||{})){const el=document.getElementById(id);if(el){const section=el.closest(".section-heading")?.nextElementSibling;el.style.display=visible?"":"none";if(section&&section.id===id)section.style.display=visible?"":"none";}}
+  document.querySelectorAll("[data-widget-toggle]").forEach(input=>input.checked=state.dashboardWidgets?.[input.dataset.widgetToggle]!==false);
+}
+function runGlobalSearch(){const q=(document.getElementById("globalSearch")?.value||"").trim().toLowerCase(),host=document.getElementById("globalSearchResults");if(!host)return;if(!q){host.innerHTML='<div class="empty-state">Search across your saved NEXUS content.</div>';return}const rows=[];const add=(type,items,get)=>items.forEach(x=>{const label=get(x);if(label.toLowerCase().includes(q))rows.push({type,label})});add("GAME",state.games,x=>x.name);add("FRIEND",state.friends,x=>x.name);add("SQUAD",state.squads,x=>x.game+" "+(x.note||""));add("TEAM",state.teams,x=>x.name+" "+x.game);add("POST",state.pulse,x=>x.text);add("EVENT",state.events,x=>x.name+" "+x.game);add("HIGHLIGHT",state.highlights,x=>x.title);host.innerHTML=rows.slice(0,30).map(x=>`<div class="search-result"><div><b>${escapeHTML(x.label)}</b><small>${x.type}</small></div></div>`).join("")||'<div class="empty-state">No matching saved items.</div>'}
+document.getElementById("globalSearch")?.addEventListener("input",runGlobalSearch);
+document.getElementById("marketplaceItems")?.addEventListener("click",e=>{const b=e.target.closest("[data-claim-cosmetic]");if(!b)return;const id=b.dataset.claimCosmetic;if(!state.cosmetics.includes(id)){state.cosmetics.push(id);addNotification("Cosmetic claimed",`${id.toUpperCase()} style added to your local collection`);save();toast("Cosmetic claimed locally")} });
+document.getElementById("createPlayerCard")?.addEventListener("click",()=>{const title=document.getElementById("creatorCardTitle").value.trim(),tagline=document.getElementById("creatorCardTagline").value.trim(),style=document.getElementById("creatorCardStyle").value;if(!title){toast("Add a card title first");return}state.creatorCards.unshift({title,tagline,style,at:Date.now()});state.creatorCards=state.creatorCards.slice(0,12);document.getElementById("creatorCardTitle").value="";document.getElementById("creatorCardTagline").value="";save();toast("Player card created")});
+document.getElementById("creatorCardList")?.addEventListener("click",e=>{const b=e.target.closest("[data-delete-creator]");if(!b)return;state.creatorCards.splice(Number(b.dataset.deleteCreator),1);save();toast("Card removed")});
+document.getElementById("voicePreview")?.addEventListener("click",()=>toast("Voice lounge preview only — no microphone or live audio is active"));
+document.querySelectorAll("[data-widget-toggle]").forEach(input=>input.addEventListener("change",()=>{state.dashboardWidgets=state.dashboardWidgets||{};state.dashboardWidgets[input.dataset.widgetToggle]=input.checked;save();toast("Dashboard layout saved")}));
+document.getElementById("resetDashboard")?.addEventListener("click",()=>{state.dashboardWidgets={featuredGames:true,achievementGrid:true,activityFeed:true};save();toast("Dashboard layout reset")});
+document.getElementById("submitModeration")?.addEventListener("click",()=>{const type=document.getElementById("moderationType").value,note=document.getElementById("moderationNote").value.trim();state.moderationReports.unshift({type,note,at:Date.now()});state.moderationReports=state.moderationReports.slice(0,20);document.getElementById("moderationNote").value="";save();toast("Report saved on this device")});
+renderDominion();
 
 render();
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
