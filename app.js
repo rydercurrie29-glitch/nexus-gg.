@@ -1,4 +1,4 @@
-const KEY = "nexusGG.v5";
+const KEY = "nexusGG.v6";
 const defaultState = {
   games: [
     {id:1,name:"Grand Theft Auto V",platform:"PlayStation",favorite:false},
@@ -17,7 +17,11 @@ const defaultState = {
   messages: [],
   notifications: [],
   profileBio: "",
-  playerName: "PLAYER 001"
+  playerName: "PLAYER 001",
+  eliteIdentity: {avatar:"N",title:"ROOKIE",tagline:"Your next level starts here."},
+  gameStats: [],
+  tournaments: [],
+  theme: "red"
 };
 let state = loadState();
 const badgeDefs = [
@@ -33,8 +37,8 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 function loadState(){
   try {
-    const saved=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("nexusGG.v4")||localStorage.getItem("nexusGG.v3")||localStorage.getItem("nexusGG.v2")||localStorage.getItem("nexusGG.v1")||"{}");
-    return {...structuredClone(defaultState),...saved,notifications:Array.isArray(saved.notifications)?saved.notifications:[],profileBio:saved.profileBio||""};
+    const saved=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("nexusGG.v5")||localStorage.getItem("nexusGG.v4")||localStorage.getItem("nexusGG.v3")||localStorage.getItem("nexusGG.v2")||localStorage.getItem("nexusGG.v1")||"{}");
+    return {...structuredClone(defaultState),...saved,notifications:Array.isArray(saved.notifications)?saved.notifications:[],profileBio:saved.profileBio||"",eliteIdentity:{...defaultState.eliteIdentity,...(saved.eliteIdentity||{})},gameStats:Array.isArray(saved.gameStats)?saved.gameStats:[],tournaments:Array.isArray(saved.tournaments)?saved.tournaments:[],theme:saved.theme||"red"};
   } catch { return structuredClone(defaultState); }
 }
 function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
@@ -70,6 +74,27 @@ function renderSquads(){
   $("#squadCards").innerHTML=state.squads.map((s,i)=>`<article class="game-row"><div class="game-art">⌘</div><div class="game-info"><b>${escapeHTML(s.game)}</b><small>${escapeHTML(s.note||"Looking for teammates")}</small></div><button class="star-btn" data-copy="${i}" aria-label="Copy squad card">↗</button></article>`).join("")||'<div class="empty-state">No squad cards yet. Create your first one above.</div>';
   $$("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const s=state.squads[Number(b.dataset.copy)];const text=`NEXUS.GG SQUAD\nGame: ${s.game}\nLooking for: ${s.note}`;try{await navigator.clipboard.writeText(text);toast("Squad card copied")}catch{toast("Clipboard unavailable in this browser")}}));
 }
+function renderElite(){
+  const identity=state.eliteIdentity||defaultState.eliteIdentity;
+  $("#eliteAvatar").textContent=identity.avatar||"N";
+  $("#eliteTitleDisplay").textContent=identity.title||"ROOKIE";
+  $("#eliteTagline").textContent=identity.tagline||"Your next level starts here.";
+  $("#eliteAvatarInput").value=identity.avatar||"N";
+  $("#eliteTitle").value=identity.title||"ROOKIE";
+  $("#eliteTaglineInput").value=identity.tagline||"";
+  const stats=state.gameStats||[];
+  $("#eliteWins").textContent=stats.filter(x=>x.type==="win").reduce((n,x)=>n+x.amount,0);
+  $("#eliteLosses").textContent=stats.filter(x=>x.type==="loss").reduce((n,x)=>n+x.amount,0);
+  $("#eliteHours").textContent=stats.filter(x=>x.type==="hours").reduce((n,x)=>n+x.amount,0).toFixed(1).replace(/\.0$/,"");
+  const select=$("#statGame"), prior=select.value;
+  select.innerHTML=(state.games.length?state.games.map(g=>`<option value="${escapeHTML(g.name)}">${escapeHTML(g.name)}</option>`).join(""):'<option value="Other">Other / custom game</option>');
+  if([...select.options].some(o=>o.value===prior))select.value=prior;
+  $("#gameStatList").innerHTML=stats.slice().reverse().map((s,i)=>`<article class="game-row"><div class="game-art">${s.type==="win"?"W":s.type==="loss"?"L":"H"}</div><div class="game-info"><b>${escapeHTML(s.game)}</b><small>${s.type==="hours"?`${s.amount} hour(s) logged`: `${s.amount} ${s.type}(s) logged`} · ${new Date(s.at).toLocaleDateString()}</small></div><button class="remove-friend" data-delete-stat="${stats.length-1-i}">REMOVE</button></article>`).join("")||'<div class="empty-state">Your personal records will show up here.</div>';
+  $("#tournamentList").innerHTML=(state.tournaments||[]).map((t,i)=>`<article class="tournament-card"><div class="tournament-head"><div><div class="eyebrow">${escapeHTML(t.game)}</div><b>${escapeHTML(t.name)}</b></div><button class="remove-friend" data-delete-tournament="${i}">REMOVE</button></div><div class="bracket-list">${t.players.map((player,j)=>`<div class="bracket-match"><span>${j+1}</span><b>${escapeHTML(player)}</b><small>${j%2===0?"SEED":"CHALLENGER"}</small></div>`).join("")}</div><small class="bracket-note">ROUND 1 · PAIR players in the order listed</small></article>`).join("")||'<div class="empty-state">No tournaments yet. Create a bracket above.</div>';
+  document.documentElement.dataset.theme=state.theme||"red";
+  $$("[data-theme]").forEach(b=>b.classList.toggle("active",b.dataset.theme===(state.theme||"red")));
+}
+
 function render(){
   state.activity=Array.isArray(state.activity)?state.activity:[];
   const xpNow=getXP(), levelNow=Math.floor(xpNow/250)+1, levelXP=xpNow%250;
@@ -101,7 +126,7 @@ function render(){
   $("#profileLevel").textContent=`LEVEL ${level} · ${level>=10?"ELITE MEMBER":level>=5?"VETERAN MEMBER":"NEXUS MEMBER"}`;
   $("#profileXP").textContent=`${intoLevel} / 250 XP`;
   $("#profileXPBar").style.width=(intoLevel/250*100)+"%";
-  renderGames();renderQuests();renderSquads();renderFriends();renderMessages();renderLeaderboard();renderNotifications();
+  renderGames();renderQuests();renderSquads();renderFriends();renderMessages();renderLeaderboard();renderNotifications();renderElite();
 }
 $("#gameSearch").addEventListener("input",renderGames);
 $("#gameFilters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;$$(".filter").forEach(x=>x.classList.toggle("active",x===b));renderGames()});
@@ -151,6 +176,14 @@ $("#notificationsShortcut").addEventListener("click",()=>$("#notificationsDialog
 $("#homeNotifications").addEventListener("click",()=>$("#notificationsDialog").showModal());
 $("#closeNotifications").addEventListener("click",()=>$("#notificationsDialog").close());
 $("#clearNotifications").addEventListener("click",()=>{state.notifications=[];save();toast("Notifications cleared")});
+
+
+$("#saveEliteIdentity").addEventListener("click",()=>{state.eliteIdentity={avatar:$("#eliteAvatarInput").value.trim().slice(0,3)||"N",title:$("#eliteTitle").value,tagline:$("#eliteTaglineInput").value.trim().slice(0,55)||"Your next level starts here."};addActivity("Elite identity updated","Your player loadout has been customized");save();toast("Elite identity saved")});
+$("#logGameStat").addEventListener("click",()=>{const amount=Number($("#statAmount").value),type=$("#statType").value,game=$("#statGame").value;if(!Number.isFinite(amount)||amount<=0||amount>999){toast("Enter an amount from 0.5 to 999");return}state.gameStats.push({game,type,amount,at:Date.now()});addActivity("Game stat logged",`${game} · ${type} · ${amount}`);save();toast("Personal record logged")});
+$("#gameStatList").addEventListener("click",e=>{const b=e.target.closest("[data-delete-stat]");if(!b)return;state.gameStats.splice(Number(b.dataset.deleteStat),1);save();toast("Stat removed")});
+$("#createTournament").addEventListener("click",()=>{const name=$("#tournamentName").value.trim(),game=$("#tournamentGame").value.trim(),players=$("#tournamentPlayers").value.split("\n").map(x=>x.trim()).filter(Boolean);if(!name||!game||players.length<2){toast("Add a name, game, and at least 2 players");return}if(players.length>16){toast("A bracket can have up to 16 players");return}state.tournaments.unshift({name,game,players:players.slice(0,16),at:Date.now()});addActivity("Tournament bracket created",`${name} · ${players.length} players`);$("#tournamentName").value="";$("#tournamentGame").value="";$("#tournamentPlayers").value="";save();toast("Bracket generated")});
+$("#tournamentList").addEventListener("click",e=>{const b=e.target.closest("[data-delete-tournament]");if(!b)return;state.tournaments.splice(Number(b.dataset.deleteTournament),1);save();toast("Tournament removed")});
+$$("[data-theme]").forEach(b=>b.addEventListener("click",()=>{state.theme=b.dataset.theme;save();toast(`${b.textContent.trim()} theme applied`)}));
 
 render();
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#08090e">
-  <meta name="description" content="NEXUS.GG OVERDRIVE — your next-generation gaming command center.">
+  <meta name="description" content="NEXUS.GG ELITE — your next-generation gaming command center.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="NEXUS.GG">
@@ -41,8 +41,8 @@
         <div id="achievementGrid" class="achievement-grid"></div>
         <div class="section-heading"><div><div class="eyebrow">RECENT OPERATIONS</div><h2>ACTIVITY FEED</h2></div><span class="live-pill">ON DEVICE</span></div>
         <div id="activityFeed" class="stack"></div>
-        <div class="section-heading"><div><div class="eyebrow">V4 COMMAND CENTER</div><h2>QUICK DEPLOY</h2></div></div>
-        <div class="quick-deploy"><button data-go="games"><span>▣</span>GAME LIBRARY</button><button data-go="squad"><span>⌘</span>SQUAD HQ</button><button data-go="quests"><span>⚡</span>CHALLENGES</button><button id="homeNotifications"><span>♢</span>ALERTS</button></div>
+        <div class="section-heading"><div><div class="eyebrow">V6 ELITE SYSTEMS</div><h2>QUICK DEPLOY</h2></div></div>
+        <div class="quick-deploy"><button data-go="games"><span>▣</span>GAME LIBRARY</button><button data-go="squad"><span>⌘</span>SQUAD HQ</button><button data-go="quests"><span>⚡</span>CHALLENGES</button><button data-go="elite"><span>✦</span>ELITE CENTER</button><button id="homeNotifications"><span>♢</span>ALERTS</button></div>
         <div class="hero">
           <div class="eyebrow">YOUR GAMING UNIVERSE</div>
           <h1>LEVEL UP<br><span class="accent">YOUR GAME.</span></h1>
@@ -97,12 +97,29 @@
         <p class="fine-print">XP and quest completion are for fun inside this app. They are not connected to game accounts.</p>
       </section>
 
+      <section class="page" id="elitePage">
+        <div class="page-title"><div class="eyebrow">NEXUS.GG / V6 FEATURE SET</div><h1>ELITE <span class="accent">CENTER</span></h1><p>Customize your identity, track your stats, and build your competitive story.</p></div>
+        <div class="elite-identity"><div class="elite-avatar" id="eliteAvatar">N</div><div><div class="eyebrow">PLAYER TITLE</div><h2 id="eliteTitleDisplay">ROOKIE</h2><p id="eliteTagline">Your next level starts here.</p></div></div>
+        <div class="section-heading"><div><div class="eyebrow">PLAYER CONFIGURATION</div><h2>IDENTITY LOADOUT</h2></div><span class="live-pill">CUSTOMIZE</span></div>
+        <div class="form-card"><label for="eliteAvatarInput">AVATAR SYMBOL (1–3 CHARACTERS)</label><input id="eliteAvatarInput" maxlength="3" placeholder="N"><label for="eliteTitle">PLAYER TITLE</label><select id="eliteTitle"><option>ROOKIE</option><option>RISING STAR</option><option>TACTICIAN</option><option>ELITE</option><option>LEGEND</option></select><label for="eliteTaglineInput">PROFILE TAGLINE</label><input id="eliteTaglineInput" maxlength="55" placeholder="Your next level starts here."><button class="primary-btn full" id="saveEliteIdentity">SAVE IDENTITY</button></div>
+        <div class="section-heading"><div><div class="eyebrow">PERSONAL RECORDS</div><h2>GAME STAT TRACKER</h2></div><span class="live-pill">MANUAL LOG</span></div>
+        <div class="elite-stat-grid"><article><small>WINS</small><b id="eliteWins">0</b></article><article><small>LOSSES</small><b id="eliteLosses">0</b></article><article><small>HOURS PLAYED</small><b id="eliteHours">0</b></article></div>
+        <div class="form-card"><label for="statGame">GAME</label><select id="statGame"></select><label for="statType">RESULT</label><select id="statType"><option value="win">WIN</option><option value="loss">LOSS</option><option value="hours">PLAY TIME</option></select><label for="statAmount">AMOUNT (FOR PLAY TIME, ENTER HOURS)</label><input id="statAmount" type="number" min="0.5" max="999" step="0.5" value="1"><button class="primary-btn full" id="logGameStat">＋ LOG STAT</button></div>
+        <div id="gameStatList" class="stack"></div>
+        <div class="section-heading"><div><div class="eyebrow">COMPETITIVE PLAY</div><h2>TOURNAMENT CENTER</h2></div><span class="live-pill">BRACKET BUILDER</span></div>
+        <div class="form-card"><label for="tournamentName">TOURNAMENT NAME</label><input id="tournamentName" maxlength="40" placeholder="Weekend Showdown"><label for="tournamentGame">GAME</label><input id="tournamentGame" maxlength="35" placeholder="Fortnite"><label for="tournamentPlayers">PLAYERS / TEAMS</label><textarea id="tournamentPlayers" rows="3" maxlength="300" placeholder="One player or team per line"></textarea><button class="primary-btn full" id="createTournament">GENERATE BRACKET</button></div>
+        <div id="tournamentList" class="stack"></div>
+        <div class="section-heading"><div><div class="eyebrow">VISUAL SYSTEM</div><h2>ELITE THEMES</h2></div><span class="live-pill">UNLOCKABLE</span></div>
+        <div class="theme-grid"><button class="theme-option active" data-theme="red"><i class="theme-swatch red-swatch"></i><b>OVERDRIVE RED</b><small>DEFAULT</small></button><button class="theme-option" data-theme="ice"><i class="theme-swatch ice-swatch"></i><b>CYBER ICE</b><small>UNLOCKED</small></button><button class="theme-option" data-theme="violet"><i class="theme-swatch violet-swatch"></i><b>VOID PURPLE</b><small>UNLOCKED</small></button></div>
+        <p class="fine-print">Tournament brackets, player rankings, and game stats are saved on this device. They are not connected to live game services or other players.</p>
+      </section>
+
       <section class="page" id="profilePage">
         <div class="page-title"><div class="eyebrow">PLAYER IDENTITY</div><h1>YOUR <span class="accent">PROFILE</span></h1></div>
         <div class="profile-card"><div class="avatar" id="profileAvatar">N</div><div class="profile-name" id="profileNameDisplay">PLAYER 001</div><div class="profile-rank" id="profileLevel">LEVEL 1 · NEXUS MEMBER</div><p class="profile-bio-display" id="profileBioDisplay">Your gaming story starts here.</p><div class="profile-xp"><div><b id="profileXP">0 XP</b><small> NEXT LEVEL</small></div><div class="progress-track"><div id="profileXPBar"></div></div></div><div class="profile-stats"><div><b id="profileGames">0</b><small>GAMES</small></div><div><b id="profileFavs">0</b><small>FAVORITES</small></div><div><b id="profileQuests">0</b><small>QUESTS</small></div></div></div>
         <div class="form-card"><label for="playerName">GAMER TAG</label><input id="playerName" maxlength="20" placeholder="Enter your gamer tag"><label for="profileBio">BIO</label><textarea id="profileBio" rows="2" maxlength="100" placeholder="What do you play?"></textarea><button class="primary-btn full" id="saveProfile">SAVE PROFILE</button></div>
         <div class="section-heading"><div><div class="eyebrow">PLAYER TROPHIES</div><h2>BADGE COLLECTION</h2></div></div><div id="profileBadges" class="achievement-grid"></div>
-        <div class="settings-row"><div><b>APP VERSION</b><small>NEXUS.GG 5.0.0 OVERDRIVE</small></div><span>●</span></div>
+        <div class="settings-row"><div><b>APP VERSION</b><small>NEXUS.GG 6.0.0 ELITE</small></div><span>●</span></div>
         <button class="wide-outline danger-outline" id="resetData">RESET APP DATA</button>
       </section>
     </main>
@@ -111,7 +128,7 @@
       <button class="nav-item active" data-page="home"><span>⌂</span><small>HOME</small></button>
       <button class="nav-item" data-page="games"><span>▣</span><small>GAMES</small></button>
       <button class="nav-item" data-page="squad"><span>⌘</span><small>SQUAD</small></button>
-      <button class="nav-item" data-page="quests"><span>♜</span><small>QUESTS</small></button>
+      <button class="nav-item" data-page="quests"><span>♜</span><small>QUESTS</small></button><button class="nav-item" data-page="elite"><span>✦</span><small>ELITE</small></button>
       <button class="nav-item" data-page="profile"><span>◉</span><small>PROFILE</small></button>
     </nav>
   </div>

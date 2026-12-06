@@ -1,7 +1,7 @@
 {
-  "name": "NEXUS.GG OVERDRIVE Gaming Command Center",
-  "short_name": "NEXUS.GG OVERDRIVE",
-  "description": "Your personal gaming command center.",
+  "name": "NEXUS.GG ELITE Gaming Command Center",
+  "short_name": "NEXUS.GG ELITE",
+  "description": "NEXUS.GG ELITE — your gaming command center.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
