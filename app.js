@@ -1,4 +1,4 @@
-const KEY = "nexusGG.v1";
+const KEY = "nexusGG.v2";
 const defaultState = {
   games: [
     {id:1,name:"Grand Theft Auto V",platform:"PlayStation",favorite:false},
@@ -13,9 +13,15 @@ const defaultState = {
     {id:4,title:"Create a squad card",detail:"Write down your next multiplayer plan.",xp:200,done:false}
   ],
   squads: [],
+  friends: [],
+  messages: [],
   playerName: "PLAYER 001"
 };
 let state = loadState();
+try {
+  const old = JSON.parse(localStorage.getItem("nexusGG.v1") || "null");
+  if (old && !localStorage.getItem(KEY)) state = {...structuredClone(defaultState), ...old, friends:[], messages:[]};
+} catch {}
 let activeFilter = "All";
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -59,18 +65,43 @@ function render(){
   $("#profileQuests").textContent=state.quests.filter(q=>q.done).length;
   $("#profileNameDisplay").textContent=state.playerName;
   $("#playerName").value=state.playerName==="PLAYER 001"?"":state.playerName;
-  renderGames();renderQuests();renderSquads();
+  renderGames();renderQuests();renderSquads();renderFriends();renderMessages();renderLeaderboard();
 }
 $("#gameSearch").addEventListener("input",renderGames);
 $("#gameFilters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;$$(".filter").forEach(x=>x.classList.toggle("active",x===b));renderGames()});
 $("#addGameOpen").addEventListener("click",()=>$("#addGameDialog").showModal());
 $("#addGameForm").addEventListener("submit",e=>e.preventDefault());
 $("#saveGame").addEventListener("click",e=>{e.preventDefault();const name=$("#newGameName").value.trim();if(!name)return;if(state.games.some(g=>g.name.toLowerCase()===name.toLowerCase())){toast("That game is already in your library");return}state.games.push({id:Date.now(),name,platform:$("#newGamePlatform").value,favorite:false});$("#newGameName").value="";$("#addGameDialog").close();save();toast("Game added to your library")});
+$("#addFriend").addEventListener("click",()=>{const name=$("#friendName").value.trim();if(!name){toast("Enter a gamer tag first");return}if(state.friends.some(f=>f.name.toLowerCase()===name.toLowerCase())){toast("That friend is already added");return}state.friends.push({name,platform:$("#friendPlatform").value});$("#friendName").value="";save();toast("Friend added")});
+$("#sendMessage").addEventListener("click",()=>{const text=$("#chatMessage").value.trim();if(!text){toast("Write a message first");return}state.messages.push({name:state.playerName,text,at:Date.now()});if(state.messages.length>50)state.messages=state.messages.slice(-50);$("#chatMessage").value="";save();toast("Squad note posted")});
 $("#createSquad").addEventListener("click",()=>{const game=$("#squadGame").value.trim();if(!game){toast("Enter a game first");return}state.squads.unshift({game,note:$("#squadNote").value.trim()});$("#squadGame").value="";$("#squadNote").value="";state.quests.find(q=>q.id===4).done=true;save();toast("Squad card created")});
 $("#saveProfile").addEventListener("click",()=>{state.playerName=$("#playerName").value.trim().slice(0,20)||"PLAYER 001";save();toast("Profile saved")});
 $("#resetData").addEventListener("click",()=>{if(confirm("Reset all NEXUS.GG data on this device? This cannot be undone.")){state=structuredClone(defaultState);save();toast("App data reset")}});
 $("#connectionDot").style.background=navigator.onLine?"var(--green)":"#e5a33b";
 window.addEventListener("online",()=>$("#connectionDot").style.background="var(--green)");
 window.addEventListener("offline",()=>$("#connectionDot").style.background="#e5a33b");
+
+function renderFriends(){
+  const host=$("#friendList");
+  if(!host)return;
+  host.innerHTML=state.friends.map((f,i)=>`<article class="game-row"><div class="game-art">${escapeHTML((f.name||"?").slice(0,1).toUpperCase())}</div><div class="game-info"><b>${escapeHTML(f.name)}</b><small>${escapeHTML(f.platform||"Platform not set")}</small></div><span class="live-pill">ADDED</span></article>`).join("")||'<div class="empty-state">No friends added yet. Add a gamer tag above.</div>';
+}
+function renderMessages(){
+  const host=$("#chatList");
+  if(!host)return;
+  host.innerHTML=state.messages.map(m=>{
+    const stamp=Number(m.at)||Date.now();
+    const time=new Date(stamp).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
+    return `<article class="message-card"><div class="message-top"><b>${escapeHTML(m.name||"PLAYER 001")}</b><time>${escapeHTML(time)}</time></div><p>${escapeHTML(m.text||"")}</p></article>`;
+  }).join("")||'<div class="empty-state">No squad notes yet. Post the first message above.</div>';
+}
+function renderLeaderboard(){
+  const host=$("#leaderboard");
+  if(!host)return;
+  const totalXP=state.quests.filter(q=>q.done).reduce((sum,q)=>sum+Number(q.xp||0),0);
+  const players=[{name:state.playerName||"PLAYER 001",xp:totalXP},...state.friends.map(f=>({name:f.name,xp:0}))].sort((a,b)=>b.xp-a.xp);
+  host.innerHTML=players.map((p,i)=>`<article class="game-row"><div class="game-art">${i+1}</div><div class="game-info"><b>${escapeHTML(p.name)}</b><small>${i===0&&p.xp>0?"Quest XP earned":"Local player"}</small></div><span class="xp">${p.xp} XP</span></article>`).join("")||'<div class="empty-state">Complete quests to earn XP.</div>';
+}
+
 render();
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
