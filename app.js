@@ -1,4 +1,4 @@
-const KEY = "nexusGG.v6";
+const KEY = "nexusGG.v7";
 const defaultState = {
   games: [
     {id:1,name:"Grand Theft Auto V",platform:"PlayStation",favorite:false},
@@ -21,7 +21,9 @@ const defaultState = {
   eliteIdentity: {avatar:"N",title:"ROOKIE",tagline:"Your next level starts here."},
   gameStats: [],
   tournaments: [],
-  theme: "red"
+  theme: "red",
+  pulse: [], dms: [], teams: [], events: [], highlights: [], blocked: [],
+  bannerStyle: "crimson", profileTitle: "", privacy: {privateProfile:true,friendsOnly:true}, reputation: 0
 };
 let state = loadState();
 const badgeDefs = [
@@ -38,7 +40,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 function loadState(){
   try {
     const saved=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("nexusGG.v5")||localStorage.getItem("nexusGG.v4")||localStorage.getItem("nexusGG.v3")||localStorage.getItem("nexusGG.v2")||localStorage.getItem("nexusGG.v1")||"{}");
-    return {...structuredClone(defaultState),...saved,notifications:Array.isArray(saved.notifications)?saved.notifications:[],profileBio:saved.profileBio||"",eliteIdentity:{...defaultState.eliteIdentity,...(saved.eliteIdentity||{})},gameStats:Array.isArray(saved.gameStats)?saved.gameStats:[],tournaments:Array.isArray(saved.tournaments)?saved.tournaments:[],theme:saved.theme||"red"};
+    return {...structuredClone(defaultState),...saved,notifications:Array.isArray(saved.notifications)?saved.notifications:[],profileBio:saved.profileBio||"",eliteIdentity:{...defaultState.eliteIdentity,...(saved.eliteIdentity||{})},gameStats:Array.isArray(saved.gameStats)?saved.gameStats:[],tournaments:Array.isArray(saved.tournaments)?saved.tournaments:[],theme:saved.theme||"red",pulse:Array.isArray(saved.pulse)?saved.pulse:[],dms:Array.isArray(saved.dms)?saved.dms:[],teams:Array.isArray(saved.teams)?saved.teams:[],events:Array.isArray(saved.events)?saved.events:[],highlights:Array.isArray(saved.highlights)?saved.highlights:[],blocked:Array.isArray(saved.blocked)?saved.blocked:[],privacy:{...defaultState.privacy,...(saved.privacy||{})},bannerStyle:saved.bannerStyle||"crimson",profileTitle:saved.profileTitle||"",reputation:Number(saved.reputation)||0};
   } catch { return structuredClone(defaultState); }
 }
 function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
@@ -126,8 +128,26 @@ function render(){
   $("#profileLevel").textContent=`LEVEL ${level} · ${level>=10?"ELITE MEMBER":level>=5?"VETERAN MEMBER":"NEXUS MEMBER"}`;
   $("#profileXP").textContent=`${intoLevel} / 250 XP`;
   $("#profileXPBar").style.width=(intoLevel/250*100)+"%";
-  renderGames();renderQuests();renderSquads();renderFriends();renderMessages();renderLeaderboard();renderNotifications();renderElite();
+  renderGames();renderQuests();renderSquads();renderFriends();renderMessages();renderLeaderboard();renderNotifications();renderElite();renderCommunity();
 }
+
+function renderCommunity(){
+  const pulse=state.pulse||[], dms=state.dms||[], teams=state.teams||[], events=state.events||[], highlights=state.highlights||[], blocked=state.blocked||[];
+  $("#pulseFeed").innerHTML=pulse.map((p,i)=>`<article class="community-card"><div class="community-meta"><b>${escapeHTML(p.author||state.playerName)}</b><time>${new Date(p.at).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</time></div><p>${escapeHTML(p.text)}</p><button class="text-btn" data-delete-pulse="${i}">REMOVE POST</button></article>`).join("")||'<div class="empty-state">Your local community feed is empty. Share an update above.</div>';
+  $("#dmList").innerHTML=dms.map((m,i)=>`<article class="community-card"><div class="community-meta"><b>TO: ${escapeHTML(m.to)}</b><time>${new Date(m.at).toLocaleString([], {month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</time></div><p>${escapeHTML(m.text)}</p><small class="fine-print">Saved on this device only</small><button class="text-btn" data-delete-dm="${i}">DELETE</button></article>`).join("")||'<div class="empty-state">No saved direct messages yet.</div>';
+  const examples=[{name:"Casual Crew",game:"Fortnite",desc:"Friendly matches and relaxed sessions."},{name:"Creative Builders",game:"Minecraft",desc:"Build projects and share ideas."},{name:"Weekend Racers",game:"Rocket League",desc:"Practice and casual competition."}];
+  $("#teamDirectory").innerHTML=[...examples,...teams].map((t,i)=>`<article class="community-card"><div class="community-meta"><b>${escapeHTML(t.name)}</b><span>${escapeHTML(t.game)}</span></div><p>${escapeHTML(t.desc||"Community team card")}</p><small class="fine-print">${i<3?"EXAMPLE LISTING":"YOUR LOCAL TEAM CARD"}</small></article>`).join("");
+  $("#eventList").innerHTML=events.map((e,i)=>`<article class="community-card"><div class="community-meta"><b>${escapeHTML(e.name)}</b><time>${escapeHTML(new Date(e.date).toLocaleString())}</time></div><p>${escapeHTML(e.game)}</p><button class="text-btn" data-delete-event="${i}">CANCEL EVENT</button></article>`).join("")||'<div class="empty-state">No squad events scheduled.</div>';
+  $("#highlightList").innerHTML=highlights.map((h,i)=>`<article class="community-card"><b>${escapeHTML(h.title)}</b><p>${escapeHTML(h.note||"Saved gaming moment")}</p><button class="text-btn" data-delete-highlight="${i}">REMOVE</button></article>`).join("")||'<div class="empty-state">Your saved gaming moments will appear here.</div>';
+  const discover=["Apex Legends","Rocket League","Roblox","Overwatch 2","Fall Guys"];
+  $("#discoveryList").innerHTML=discover.map(g=>`<article class="game-row"><div class="game-art">${g[0]}</div><div class="game-info"><b>${g}</b><small>DISCOVERY PICK · ADD TO YOUR LIBRARY</small></div><button class="star-btn" data-discover="${escapeHTML(g)}">＋</button></article>`).join("");
+  $("#updateCenter").innerHTML=[{v:"7.0.0",t:"ASCENSION COMMUNITY HUB",d:"Pulse feed, local DMs, Profile Studio, Team Finder, squad events, highlights, discovery, and safety controls."},{v:"6.0.0",t:"ELITE CENTER",d:"Player identity, game stats, tournament builder, and themes."},{v:"5.0.0",t:"OVERDRIVE",d:"Command dashboard, achievements, and activity feed."}].map(u=>`<article class="community-card"><div class="community-meta"><b>VERSION ${u.v}</b><span>PATCH NOTES</span></div><b>${u.t}</b><p>${u.d}</p></article>`).join("");
+  $("#bannerName").textContent=state.profileTitle||state.playerName;$("#profileBannerPreview").dataset.style=state.bannerStyle||"crimson";$("#bannerStyle").value=state.bannerStyle||"crimson";$("#profileTitleInput").value=state.profileTitle||"";
+  $("#privateProfile").checked=state.privacy?.privateProfile!==false;$("#friendsOnly").checked=state.privacy?.friendsOnly!==false;
+  $("#reputationPoints").textContent=`${state.reputation||0} REP`;$("#reputationRank").textContent=(state.reputation||0)>=100?"ASCENDED PLAYER":(state.reputation||0)>=25?"RISING PLAYER":"NEXUS MEMBER";
+  $("#blockedList").innerHTML=blocked.map((x,i)=>`<article class="game-row"><div class="game-info"><b>${escapeHTML(x)}</b><small>BLOCKED ON THIS DEVICE</small></div><button class="remove-friend" data-unblock="${i}">UNBLOCK</button></article>`).join("")||'<div class="empty-state">No blocked tags.</div>';
+}
+
 $("#gameSearch").addEventListener("input",renderGames);
 $("#gameFilters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;activeFilter=b.dataset.filter;$$(".filter").forEach(x=>x.classList.toggle("active",x===b));renderGames()});
 $("#addGameOpen").addEventListener("click",()=>$("#addGameDialog").showModal());
@@ -184,6 +204,18 @@ $("#gameStatList").addEventListener("click",e=>{const b=e.target.closest("[data-
 $("#createTournament").addEventListener("click",()=>{const name=$("#tournamentName").value.trim(),game=$("#tournamentGame").value.trim(),players=$("#tournamentPlayers").value.split("\n").map(x=>x.trim()).filter(Boolean);if(!name||!game||players.length<2){toast("Add a name, game, and at least 2 players");return}if(players.length>16){toast("A bracket can have up to 16 players");return}state.tournaments.unshift({name,game,players:players.slice(0,16),at:Date.now()});addActivity("Tournament bracket created",`${name} · ${players.length} players`);$("#tournamentName").value="";$("#tournamentGame").value="";$("#tournamentPlayers").value="";save();toast("Bracket generated")});
 $("#tournamentList").addEventListener("click",e=>{const b=e.target.closest("[data-delete-tournament]");if(!b)return;state.tournaments.splice(Number(b.dataset.deleteTournament),1);save();toast("Tournament removed")});
 $$("[data-theme]").forEach(b=>b.addEventListener("click",()=>{state.theme=b.dataset.theme;save();toast(`${b.textContent.trim()} theme applied`)}));
+
+
+$("#publishPulse").addEventListener("click",()=>{const text=$("#pulsePost").value.trim();if(!text)return;state.pulse.unshift({author:state.playerName,text,at:Date.now()});state.pulse=state.pulse.slice(0,30);state.reputation=(state.reputation||0)+2;addActivity("NEXUS Pulse update", "A local community post was created");$("#pulsePost").value="";save();toast("Update saved locally")});
+$("#sendDM").addEventListener("click",()=>{const to=$("#dmRecipient").value.trim(),text=$("#dmText").value.trim();if(!to||!text){toast("Add a recipient and message");return}if((state.blocked||[]).some(x=>x.toLowerCase()===to.toLowerCase())){toast("That tag is on your local block list");return}state.dms.unshift({to,text,at:Date.now()});state.dms=state.dms.slice(0,50);$("#dmRecipient").value="";$("#dmText").value="";save();toast("Message saved on this device")});
+$("#saveBanner").addEventListener("click",()=>{state.bannerStyle=$("#bannerStyle").value;state.profileTitle=$("#profileTitleInput").value.trim().slice(0,24);save();toast("Profile look saved")});
+$("#addTeam").addEventListener("click",()=>{const name=$("#teamName").value.trim(),game=$("#teamGame").value.trim();if(!name||!game){toast("Add a team name and game");return}state.teams.unshift({name,game,desc:$("#teamDescription").value.trim()});$("#teamName").value=$("#teamGame").value=$("#teamDescription").value="";save();toast("Local team card added")});
+$("#addEvent").addEventListener("click",()=>{const name=$("#eventName").value.trim(),date=$("#eventDate").value,game=$("#eventGame").value.trim();if(!name||!date||!game){toast("Complete all event fields");return}if(new Date(date).getTime()<Date.now()){toast("Choose a future date and time");return}state.events.push({name,date,game});state.events.sort((a,b)=>new Date(a.date)-new Date(b.date));$("#eventName").value=$("#eventDate").value=$("#eventGame").value="";save();toast("Squad event scheduled locally")});
+$("#addHighlight").addEventListener("click",()=>{const title=$("#highlightTitle").value.trim();if(!title){toast("Add a highlight title");return}state.highlights.unshift({title,note:$("#highlightNote").value.trim(),at:Date.now()});$("#highlightTitle").value=$("#highlightNote").value="";save();toast("Highlight saved")});
+$("#privateProfile").addEventListener("change",e=>{state.privacy.privateProfile=e.target.checked;save();toast("Privacy preference saved")});
+$("#friendsOnly").addEventListener("change",e=>{state.privacy.friendsOnly=e.target.checked;save();toast("Message preference saved")});
+$("#blockTag").addEventListener("click",()=>{const tag=$("#blockedTag").value.trim();if(!tag)return;if((state.blocked||[]).some(x=>x.toLowerCase()===tag.toLowerCase())){toast("Tag is already blocked");return}state.blocked.unshift(tag);$("#blockedTag").value="";save();toast("Tag added to local block list")});
+$("#communityPage").addEventListener("click",e=>{const b=e.target.closest("[data-delete-pulse],[data-delete-dm],[data-delete-event],[data-delete-highlight],[data-unblock],[data-discover]");if(!b)return;for(const [attr,key,msg] of [["data-delete-pulse","pulse","Post removed"],["data-delete-dm","dms","Message deleted"],["data-delete-event","events","Event cancelled"],["data-delete-highlight","highlights","Highlight removed"],["data-unblock","blocked","Tag unblocked"]])if(b.hasAttribute(attr)){state[key].splice(Number(b.getAttribute(attr)),1);save();toast(msg);return}if(b.hasAttribute("data-discover")){const name=b.dataset.discover;if(state.games.some(g=>g.name.toLowerCase()===name.toLowerCase())){toast("Already in your library");return}state.games.push({id:Date.now(),name,platform:"Other",favorite:false});addActivity("Game discovered",`${name} added to your library`);save();toast("Added to game library")}});
 
 render();
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}

@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="styles.css">
-  <title>NEXUS.GG — OVERDRIVE</title>
+  <title>NEXUS.GG — ASCENSION</title>
 </head>
 <body>
   <div class="app-shell">
@@ -28,7 +28,7 @@
     <main>
       <section class="page active" id="homePage">
         <div class="overdrive-head">
-          <div><div class="eyebrow">NEXUS NETWORK / SYSTEM ONLINE</div><h1>OVER<span class="accent">DRIVE</span></h1><p>YOUR COMMAND. YOUR GAME. YOUR LEGACY.</p></div>
+          <div><div class="eyebrow">NEXUS NETWORK / ASCENSION ONLINE</div><h1>OVER<span class="accent">DRIVE</span></h1><p>YOUR COMMAND. YOUR GAME. YOUR LEGACY.</p></div>
           <div class="system-orb"><span>NGG</span><i></i></div>
         </div>
         <div class="overdrive-banner"><div class="banner-scan"></div><div class="eyebrow">PLAYER STATUS · ACTIVE SESSION</div><h2 id="welcomeGamer">WELCOME, PLAYER 001</h2><p>Ready when you are. Your next level starts here.</p><div class="banner-meta"><span><i class="status-light"></i> SYSTEM READY</span><span id="homeLevel">LEVEL 1</span></div></div>
@@ -41,8 +41,8 @@
         <div id="achievementGrid" class="achievement-grid"></div>
         <div class="section-heading"><div><div class="eyebrow">RECENT OPERATIONS</div><h2>ACTIVITY FEED</h2></div><span class="live-pill">ON DEVICE</span></div>
         <div id="activityFeed" class="stack"></div>
-        <div class="section-heading"><div><div class="eyebrow">V6 ELITE SYSTEMS</div><h2>QUICK DEPLOY</h2></div></div>
-        <div class="quick-deploy"><button data-go="games"><span>▣</span>GAME LIBRARY</button><button data-go="squad"><span>⌘</span>SQUAD HQ</button><button data-go="quests"><span>⚡</span>CHALLENGES</button><button data-go="elite"><span>✦</span>ELITE CENTER</button><button id="homeNotifications"><span>♢</span>ALERTS</button></div>
+        <div class="section-heading"><div><div class="eyebrow">V7 ASCENSION SYSTEMS</div><h2>QUICK DEPLOY</h2></div></div>
+        <div class="quick-deploy"><button data-go="games"><span>▣</span>GAME LIBRARY</button><button data-go="squad"><span>⌘</span>SQUAD HQ</button><button data-go="quests"><span>⚡</span>CHALLENGES</button><button data-go="elite"><span>✦</span>ELITE CENTER</button><button data-go="community"><span>◈</span>COMMUNITY HUB</button><button data-go="quests"><span>⚡</span>QUESTS</button><button id="homeNotifications"><span>♢</span>ALERTS</button></div>
         <div class="hero">
           <div class="eyebrow">YOUR GAMING UNIVERSE</div>
           <h1>LEVEL UP<br><span class="accent">YOUR GAME.</span></h1>
@@ -114,12 +114,46 @@
         <p class="fine-print">Tournament brackets, player rankings, and game stats are saved on this device. They are not connected to live game services or other players.</p>
       </section>
 
+
+      <section class="page" id="communityPage">
+        <div class="page-title"><div class="eyebrow">NEXUS.GG / V7 ASCENSION</div><h1>COMMUNITY <span class="accent">HUB</span></h1><p>Your player space, squad plans, and gaming community tools.</p></div>
+        <div class="feature-panel"><div class="feature-symbol">◈</div><div class="eyebrow">NEXUS PULSE</div><h2>COMMUNITY FEED</h2><p>Posts made here are saved on this device. This is a local preview, not a public social network.</p></div>
+        <div class="form-card"><label for="pulsePost">SHARE AN UPDATE</label><textarea id="pulsePost" rows="3" maxlength="240" placeholder="What are you playing today?"></textarea><button class="primary-btn full" id="publishPulse">PUBLISH UPDATE</button></div>
+        <div id="pulseFeed" class="stack"></div>
+        <div class="section-heading"><div><div class="eyebrow">PRIVATE SPACE / LOCAL PREVIEW</div><h2>DIRECT MESSAGES</h2></div><span class="live-pill">DEVICE ONLY</span></div>
+        <div class="form-card"><label for="dmRecipient">RECIPIENT GAMER TAG</label><input id="dmRecipient" maxlength="20" placeholder="Friend's gamer tag"><label for="dmText">MESSAGE</label><textarea id="dmText" rows="2" maxlength="240" placeholder="Write a message…"></textarea><button class="primary-btn full" id="sendDM">SAVE MESSAGE</button></div>
+        <div id="dmList" class="stack"></div>
+        <div class="section-heading"><div><div class="eyebrow">PLAYER IDENTITY</div><h2>PROFILE STUDIO</h2></div></div>
+        <div class="profile-banner-preview" id="profileBannerPreview"><span>NEXUS PLAYER</span><b id="bannerName">PLAYER 001</b></div>
+        <div class="form-card"><label for="bannerStyle">PROFILE BANNER STYLE</label><select id="bannerStyle"><option value="crimson">CRIMSON GRID</option><option value="ice">CYBER ICE</option><option value="violet">VOID PURPLE</option></select><label for="profileTitleInput">CUSTOM PROFILE TITLE</label><input id="profileTitleInput" maxlength="24" placeholder="e.g. NIGHT RUNNER"><button class="primary-btn full" id="saveBanner">SAVE PROFILE LOOK</button></div>
+        <div class="section-heading"><div><div class="eyebrow">YOUR CREW</div><h2>TEAM FINDER</h2></div><span class="live-pill">LOCAL DIRECTORY</span></div>
+        <div class="info-card"><b>Find your next squad</b><p>Browse example team cards or add your own. No real players are contacted or matched.</p></div>
+        <div id="teamDirectory" class="stack"></div>
+        <div class="form-card"><label for="teamName">TEAM NAME</label><input id="teamName" maxlength="35" placeholder="Team name"><label for="teamGame">GAME</label><input id="teamGame" maxlength="35" placeholder="Game title"><label for="teamDescription">TEAM DESCRIPTION</label><textarea id="teamDescription" rows="2" maxlength="150" placeholder="What kind of players are you looking for?"></textarea><button class="primary-btn full" id="addTeam">ADD TEAM CARD</button></div>
+        <div class="section-heading"><div><div class="eyebrow">SQUAD CALENDAR</div><h2>UPCOMING EVENTS</h2></div></div>
+        <div class="form-card"><label for="eventName">EVENT NAME</label><input id="eventName" maxlength="40" placeholder="Friday squad night"><label for="eventDate">DATE & TIME</label><input id="eventDate" type="datetime-local"><label for="eventGame">GAME</label><input id="eventGame" maxlength="35" placeholder="Game title"><button class="primary-btn full" id="addEvent">SCHEDULE EVENT</button></div>
+        <div id="eventList" class="stack"></div>
+        <div class="section-heading"><div><div class="eyebrow">YOUR MOMENTS</div><h2>HIGHLIGHT GALLERY</h2></div></div>
+        <div class="form-card"><label for="highlightTitle">HIGHLIGHT TITLE</label><input id="highlightTitle" maxlength="50" placeholder="Clutch win / best moment"><label for="highlightNote">DESCRIPTION</label><textarea id="highlightNote" rows="2" maxlength="150" placeholder="What happened?"></textarea><button class="primary-btn full" id="addHighlight">SAVE HIGHLIGHT</button></div>
+        <div id="highlightList" class="stack"></div>
+        <div class="section-heading"><div><div class="eyebrow">DISCOVER SOMETHING NEW</div><h2>GAME DISCOVERY</h2></div></div>
+        <div id="discoveryList" class="stack"></div>
+        <div class="section-heading"><div><div class="eyebrow">REPUTATION SYSTEM</div><h2>PLAYER HONOR</h2></div></div>
+        <div class="od-progress-card"><div class="progress-top"><b id="reputationRank">NEXUS MEMBER</b><span id="reputationPoints">0 REP</span></div><p>Reputation is a local profile score. It is not a public trust or safety rating.</p></div>
+        <div class="section-heading"><div><div class="eyebrow">LATEST TRANSMISSIONS</div><h2>UPDATE CENTER</h2></div></div>
+        <div id="updateCenter" class="stack"></div>
+        <div class="section-heading"><div><div class="eyebrow">ACCOUNT CONTROLS</div><h2>PRIVACY & SAFETY</h2></div></div>
+        <div class="form-card"><label class="toggle-row"><span><b>PRIVATE PROFILE</b><small>Local preference for future online features</small></span><input type="checkbox" id="privateProfile"></label><label class="toggle-row"><span><b>FRIENDS-ONLY MESSAGES</b><small>Local preference for future online features</small></span><input type="checkbox" id="friendsOnly"></label><label for="blockedTag">BLOCKED GAMER TAG</label><input id="blockedTag" maxlength="20" placeholder="Gamer tag to block locally"><button class="primary-btn full" id="blockTag">ADD TO BLOCK LIST</button></div>
+        <div id="blockedList" class="stack"></div>
+        <p class="fine-print">V7 community features are local prototypes. Posts, DMs, events, team cards, and settings do not sync or reach other people. Never share passwords, addresses, phone numbers, or private details.</p>
+      </section>
+
       <section class="page" id="profilePage">
         <div class="page-title"><div class="eyebrow">PLAYER IDENTITY</div><h1>YOUR <span class="accent">PROFILE</span></h1></div>
         <div class="profile-card"><div class="avatar" id="profileAvatar">N</div><div class="profile-name" id="profileNameDisplay">PLAYER 001</div><div class="profile-rank" id="profileLevel">LEVEL 1 · NEXUS MEMBER</div><p class="profile-bio-display" id="profileBioDisplay">Your gaming story starts here.</p><div class="profile-xp"><div><b id="profileXP">0 XP</b><small> NEXT LEVEL</small></div><div class="progress-track"><div id="profileXPBar"></div></div></div><div class="profile-stats"><div><b id="profileGames">0</b><small>GAMES</small></div><div><b id="profileFavs">0</b><small>FAVORITES</small></div><div><b id="profileQuests">0</b><small>QUESTS</small></div></div></div>
         <div class="form-card"><label for="playerName">GAMER TAG</label><input id="playerName" maxlength="20" placeholder="Enter your gamer tag"><label for="profileBio">BIO</label><textarea id="profileBio" rows="2" maxlength="100" placeholder="What do you play?"></textarea><button class="primary-btn full" id="saveProfile">SAVE PROFILE</button></div>
         <div class="section-heading"><div><div class="eyebrow">PLAYER TROPHIES</div><h2>BADGE COLLECTION</h2></div></div><div id="profileBadges" class="achievement-grid"></div>
-        <div class="settings-row"><div><b>APP VERSION</b><small>NEXUS.GG 6.0.0 ELITE</small></div><span>●</span></div>
+        <div class="settings-row"><div><b>APP VERSION</b><small>NEXUS.GG 7.0.0 ASCENSION</small></div><span>●</span></div>
         <button class="wide-outline danger-outline" id="resetData">RESET APP DATA</button>
       </section>
     </main>
@@ -128,7 +162,7 @@
       <button class="nav-item active" data-page="home"><span>⌂</span><small>HOME</small></button>
       <button class="nav-item" data-page="games"><span>▣</span><small>GAMES</small></button>
       <button class="nav-item" data-page="squad"><span>⌘</span><small>SQUAD</small></button>
-      <button class="nav-item" data-page="quests"><span>♜</span><small>QUESTS</small></button><button class="nav-item" data-page="elite"><span>✦</span><small>ELITE</small></button>
+      <button class="nav-item" data-page="community"><span>◈</span><small>COMMUNITY</small></button><button class="nav-item" data-page="elite"><span>✦</span><small>ELITE</small></button>
       <button class="nav-item" data-page="profile"><span>◉</span><small>PROFILE</small></button>
     </nav>
   </div>

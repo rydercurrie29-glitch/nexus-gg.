@@ -18,3 +18,11 @@
 :root[data-theme="ice"]{--red:#45d9ff;--red2:#176d9a}.theme-option[data-theme="ice"].active{border-color:#45d9ff}.theme-option[data-theme="ice"].active .theme-swatch{box-shadow:0 0 14px #45d9ff66}
 :root[data-theme="violet"]{--red:#b06aff;--red2:#6726a8}.theme-option[data-theme="violet"].active{border-color:#b06aff}
 @media(max-width:370px){.nav-item span{font-size:17px}.nav-item small{font-size:6px}.elite-stat-grid article{padding:11px 7px}}
+
+/* NEXUS.GG V7 ASCENSION COMMUNITY HUB */
+.profile-banner-preview{min-height:116px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;border-radius:15px;border:1px solid #80304a;background:linear-gradient(125deg,#551328,#17131f 65%,#0c1019);overflow:hidden;position:relative}
+.profile-banner-preview:after{content:"N";position:absolute;right:15px;top:-38px;font:900 160px 'Barlow Condensed';color:#ffffff0b}
+.profile-banner-preview span{font-size:8px;letter-spacing:2px;color:#ff9aaf;font-weight:900}.profile-banner-preview b{font:900 28px 'Barlow Condensed';letter-spacing:1px;z-index:1}
+.profile-banner-preview[data-style="ice"]{background:linear-gradient(125deg,#12415a,#151723 65%,#0c1019);border-color:#45d9ff}.profile-banner-preview[data-style="violet"]{background:linear-gradient(125deg,#40176a,#17131f 65%,#0c1019);border-color:#b06aff}
+.info-card{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.info-card b{font-size:12px}.info-card p{font-size:9px;color:var(--muted);line-height:1.5;margin:6px 0 0}
+.community-card{padding:13px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#191923,#10131b)}.community-card .community-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:8px;margin-bottom:8px}.community-card b{font-size:11px}.community-card p{font-size:10px;line-height:1.5;color:#d5d8e1;margin:7px 0}.community-card button{margin-top:7px}.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0 12px}.toggle-row span b,.toggle-row span small{display:block}.toggle-row span b{font-size:9px}.toggle-row span small{font-size:8px;color:var(--muted);margin-top:3px}.toggle-row input{width:20px;height:20px;accent-color:var(--red)}
