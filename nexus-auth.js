@@ -27,12 +27,12 @@ async function submit(kind){
  try{
   if(kind==="signup"){
    const data=await auth("signup",{email,password});
-   if(data.access_token){session=data;localStorage.setItem(STORAGE,JSON.stringify(session));message("Account created and signed in.");}
+   if(data.access_token){session=data;localStorage.setItem(STORAGE,JSON.stringify(session));message("Account created and signed in."); window.dispatchEvent(new Event("nexus-auth-changed"));}
    else message("Account created! Check your email for the confirmation link, then return here and sign in.");
   } else {
    session=await auth("token?grant_type=password",{email,password});
    localStorage.setItem(STORAGE,JSON.stringify(session));
-   message("You're signed in to NEXUS.GG.");
+   message("You're signed in to NEXUS.GG."); window.dispatchEvent(new Event("nexus-auth-changed"));
   }
   paint();
  }catch(e){message(`Could not ${kind==="signup"?"create account":"sign in"}: ${e.message}`);}
@@ -42,6 +42,6 @@ $("nexusSignIn")?.addEventListener("click",()=>submit("signin"));
 $("nexusSignUp")?.addEventListener("click",()=>submit("signup"));
 $("nexusSignOut")?.addEventListener("click",async()=>{
  try{if(session?.access_token)await fetch(`${SUPABASE_URL}/auth/v1/logout`,{method:"POST",headers:headers(session.access_token)});}catch{}
- session=null;localStorage.removeItem(STORAGE);paint();message("Signed out of NEXUS.GG on this device.");
+ session=null;localStorage.removeItem(STORAGE);paint();message("Signed out of NEXUS.GG on this device.");window.dispatchEvent(new Event("nexus-auth-changed"));
 });
 paint();

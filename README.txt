@@ -1,22 +1,22 @@
-NEXUS.GG V11 — PHASE 2A AUTH STARTER
+NEXUS.GG V12 — NEXUS CLOUD
 
 WHAT THIS VERSION ADDS
-- NEXUS account creation and email/password sign-in using your Supabase project.
-- Sign-out and a saved browser session on this device.
-- Supabase project configuration in supabase-config.js.
-- V10 app features and local save data are retained.
+- Supabase cloud profile reads and updates (display name and bio).
+- Cloud save/restore for the app state using the existing cloud_saves table.
+- Automatic cloud save after app changes, plus a manual SYNC NOW control.
+- V10/V11 local app data migration is retained.
 
 IPHONE DEPLOYMENT
 1. Download and extract this ZIP in the iPhone Files app.
-2. In your GitHub repository, upload and replace these root files: index.html, styles.css, app.js, sw.js, manifest.webmanifest, README.txt, nexus-auth.js, supabase-config.js.
+2. Upload and replace these root files in the GitHub nexus-gg repository: index.html, styles.css, app.js, sw.js, manifest.webmanifest, README.txt, nexus-auth.js, nexus-cloud.js, supabase-config.js.
 3. Leave the existing icons folder alone.
 4. Commit the changes and wait for GitHub Pages to deploy.
-5. Open the site in Safari, refresh, then open the NEXUS.GG Home Screen app.
-6. Go to PROFILE > NEXUS ACCOUNT. Create an account using an email you can access. If confirmation is enabled, open the confirmation email before signing in.
+5. Open the NEXUS.GG web app, go to PROFILE, and sign in to your existing account.
+6. Under NEXUS CLOUD, wait for CLOUD SAVED or tap SYNC NOW.
 
-SECURITY AND LIMITATIONS
-- The publishable key is designed for browser use. Never put a Supabase secret key or service_role key in this project.
-- This release adds Supabase Auth only. It does NOT yet sync profile/game data to cloud, enable real friends or messaging, or make other local features online.
-- Existing app content remains stored in this browser.
-- Database Row Level Security policies must be reviewed and tested before connecting user data or opening registration broadly.
-- Use a unique password; do not share it with anyone.
+IMPORTANT
+- This release syncs the app's own profile and locally tracked app progress. It does not make local friends, chats, tournaments, voice, or marketplace into online features.
+- It uses the existing public profiles and cloud_saves tables. Row Level Security must remain enabled.
+- The publishable key is intended for browser use. Never put a Supabase secret or service_role key in frontend files.
+- Do not share passwords, session tokens, or confirmation links.
+- Cloud save uses the current Supabase access token. If your session expires, sign in again.
